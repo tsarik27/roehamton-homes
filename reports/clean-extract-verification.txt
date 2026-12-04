@@ -1,0 +1,41 @@
+== clean extract: <temp>/rh-clean/roehampton-homes ==
+== typecheck
+> tsc -p tsconfig.json
+
+exit=0
+== tests
+      Tests  132 passed (132)
+   Start at  14:33:37
+   Duration  14.54s (import 53%, tests 29%, transform 18%)
+
+== build
+
+dist/index.js
+== start:prod (node dist/index.js, demo mode, fresh database) on :3300
+readyz: {"ok":true,"schemaVersion":2,"aiMode":"offline-deterministic"}
+dashboard HTTP: 200
+api without login HTTP: 401
+public config demoLogin: {"agencyName":"Roehampton Homes (demo agency)","privacyNoticeVersion":"draft-2026-12","market":"roehampton","demoLogin":{"accounts":["admin@roehampton-homes.test","manager@roehampton-homes.test","nego
+== demo login (negotiator)
+{"user":{"id":"USR-…","email":"negotiator@roehampton-homes.test","name":"Demo negotiator","role":"negotiator","active":1,"negotiator_id":null,"cr
+== npm run demo -- --reset (BASE_URL :3300)
+  "state": "AWAITING_CUSTOMER_INFO",
+  "state": "AWAITING_APPROVAL",
+  "state": "VIEWING_BOOKED",
+  "status": "VIEWING_BOOKED",
+  "score": 85,
+  "nextAction": "Attend viewing Saturday 5 December at 09:30 (RH-001, NEG-02)",
+== npm run seed-scenarios
+Sam -> AWAITING_APPROVAL
+Priya -> ESCALATED
+Chris -> NO_MATCH
+Alex -> FAILED WF-mx934eyzxa5-0082
+== public enquiry
+{"ok":true,"status":"processed","message":"Thank you - we have received your enquiry and will reply shortly."}
+== lead created from the public enquiry
+CONTACTED 60 None
+== outbound message statuses (demo provider)
+sent: 0 simulated: 10 queued: 1 aiMode: offline-deterministic
+== public enquiry re-sent from a UTF-8 file (the first attempt passed the £ sign through the Windows shell, which mangled it)
+{"ok":true,"status":"processed","message":"Thank you - we have received your enquiry and will reply shortly."}
+lead: HIGH_PRIORITY score 75 budget 390000 - Approve the shortlist, then call this buyer today - strong, ready buyer
