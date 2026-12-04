@@ -1,0 +1,38 @@
+# Single-server deployment: the app plus Caddy for automatic HTTPS (Let's Encrypt).
+# Untested in the development environment (Docker unavailable) - test on the target server.
+#   1. Point your domain's DNS A record at the server.
+#   2. cp .env.example .env  and fill it in (PUBLIC_BASE_URL=https://your-domain).
+#   3. Edit Caddyfile: replace leads.example.co.uk with your domain.
+#   4. docker compose up -d --build
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      TRUST_PROXY: "true"
+      DB_FILE: /app/data/roehampton.db
+      BACKUP_DIR: /app/backups
+    volumes:
+      - rh-data:/app/data
+      - rh-backups:/app/backups
+    expose:
+      - "3000"
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - app
+volumes:
+  rh-data:
+  rh-backups:
+  caddy-data:
+  caddy-config:

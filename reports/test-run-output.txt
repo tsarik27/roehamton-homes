@@ -1,0 +1,149 @@
+
+ RUN  v5.1.2 <project-root>
+
+ ✓ tests/security.test.ts > Authentication and sessions > hashes passwords with scrypt and verifies them in constant time 271ms
+ ✓ tests/security.test.ts > Authentication and sessions > rejects weak passwords 119ms
+ ✓ tests/mocks.test.ts > Mock CRM > creates, finds (case-insensitive), updates and rejects duplicates 382ms
+ ✓ tests/mocks.test.ts > Mock CRM > validates input, lead statuses and prevents duplicate open leads 70ms
+ ✓ tests/mocks.test.ts > Mock property database (Roehampton DEMO data) > only contains SW15 demo listings 55ms
+ ✓ tests/integrations.test.ts > Microsoft 365 email (Microsoft Graph) > gets an app token once and sends each queued message with POST /users/{mailbox}/sendMail 613ms
+ ✓ tests/mocks.test.ts > Mock property database (Roehampton DEMO data) > searches by price, bedrooms, type and excludes unavailable listings 54ms
+ ✓ tests/mocks.test.ts > Mock property database (Roehampton DEMO data) > rejects invalid search criteria 52ms
+ ✓ tests/leads-jobs.test.ts > Lead scoring (deterministic, explainable) > scores a ready cash buyer higher than a vague one, with reasons 19ms
+ ✓ tests/leads-jobs.test.ts > Lead scoring (deterministic, explainable) > parses purchase timelines 4ms
+ ✓ tests/leads-jobs.test.ts > Lead scoring (deterministic, explainable) > moves the lead through NEW -> CONTACTED -> QUALIFIED/HIGH_PRIORITY -> VIEWING_INTEREST -> VIEWING_BOOKED 619ms
+ ✓ tests/workflow.e2e.test.ts > Scenario 1 - successful Roehampton customer journey (2 bed, max £400,000) > runs enquiry -> questions -> qualification -> match -> approval -> booking -> confirmation -> follow-up 711ms
+ ✓ tests/mocks.test.ts > Mock calendar > prevents double-booking a negotiator 47ms
+ ✓ tests/mocks.test.ts > Mock calendar > validates times and frees cancelled slots 41ms
+ ✓ tests/mocks.test.ts > Mock calendar > seeds realistic existing commitments relative to the clock 35ms
+ ✓ tests/workflow.e2e.test.ts > Scenario 2 - missing customer information > asks once, follows up once, then escalates to a human 118ms
+ ✓ tests/channels-privacy.test.ts > Website enquiry form (public) > creates a lead, records consent, and is idempotent per Idempotency-Key 832ms
+ ✓ tests/mocks.test.ts > Mock email, documents and fault injection > de-duplicates inbound by Message-ID and validates outbound 42ms
+ ✓ tests/mocks.test.ts > Mock email, documents and fault injection > injected faults make the next N calls fail with SERVICE_UNAVAILABLE 45ms
+ ✓ tests/mocks.test.ts > Mock email, documents and fault injection > documents require content 43ms
+ ✓ tests/integrations.test.ts > Microsoft 365 email (Microsoft Graph) > answers the Graph subscription validation handshake 279ms
+ ✓ tests/security.test.ts > Authentication and sessions > requires sign-in for the API and sets a HttpOnly, SameSite=Strict session cookie 535ms
+ ✓ tests/workflow.e2e.test.ts > Scenario 3 - invalid input > rejects malformed inbound payloads with VALIDATION_ERROR 45ms
+ ✓ tests/workflow.e2e.test.ts > Scenario 3 - invalid input > re-asks when the budget is implausible instead of searching 62ms
+{"ts":"2026-12-04T14:28:17.141Z","level":"warn","msg":"job_failed","component":"jobs","jobId":"JOB-mx92wh29ki8-0017","kind":"deliver_message","attempt":1,"retry":true,"error":"microsoft_graph send_mail failed with HTTP 503: Service unavailable"}
+{"ts":"2026-12-04T14:28:17.158Z","level":"warn","msg":"job_failed","component":"jobs","jobId":"JOB-mx92wh29ki8-0017","kind":"deliver_message","attempt":2,"retry":true,"error":"microsoft_graph send_mail failed with HTTP 503: Service unavailable"}
+{"ts":"2026-12-04T14:28:17.165Z","level":"warn","msg":"job_failed","component":"jobs","jobId":"JOB-mx92wh29ki8-0017","kind":"deliver_message","attempt":3,"retry":true,"error":"microsoft_graph send_mail failed with HTTP 503: Service unavailable"}
+{"ts":"2026-12-04T14:28:17.176Z","level":"warn","msg":"job_failed","component":"jobs","jobId":"JOB-mx92wh29ki8-0017","kind":"deliver_message","attempt":4,"retry":true,"error":"microsoft_graph send_mail failed with HTTP 503: Service unavailable"}
+{"ts":"2026-12-04T14:28:17.184Z","level":"warn","msg":"job_failed","component":"jobs","jobId":"JOB-mx92wh29ki8-0017","kind":"deliver_message","attempt":5,"retry":true,"error":"microsoft_graph send_mail failed with HTTP 503: Service unavailable"}
+{"ts":"2026-12-04T14:28:17.191Z","level":"warn","msg":"job_failed","component":"jobs","jobId":"JOB-mx92wh29ki8-0017","kind":"deliver_message","attempt":6,"retry":false,"error":"microsoft_graph send_mail failed with HTTP 503: Service unavailable"}
+ ✓ tests/integrations.test.ts > Microsoft 365 email (Microsoft Graph) > retries provider errors; after the last attempt the message is FAILED and the manager is told 131ms
+ ✓ tests/channels-privacy.test.ts > Website enquiry form (public) > validates input: privacy acknowledgement required, bad email rejected, honeypot rejected 108ms
+ ✓ tests/workflow.e2e.test.ts > Scenario 4 - no matching properties > tells the customer honestly, alerts staff with alternatives, and re-matches when criteria change 120ms
+ ✓ tests/leads-jobs.test.ts > Lead scoring (deterministic, explainable) > a repeat enquiry from the same buyer attaches to the open lead instead of creating a duplicate 97ms
+ ✓ tests/leads-jobs.test.ts > CSV export and lead report > escapes CSV cells and neutralises spreadsheet formulas 2ms
+ ✓ tests/integrations.test.ts > Microsoft 365 email (Microsoft Graph) > honours 429 Retry-After and then succeeds 67ms
+ ✓ tests/integrations.test.ts > Microsoft 365 email (Microsoft Graph) > dry-run mode records the request but sends nothing and never reports it as sent 66ms
+ ✓ tests/channels-privacy.test.ts > Web chat > starts a persistent conversation, continues it by token, and recovers it later 221ms
+ ✓ tests/workflow.e2e.test.ts > Scenario 5 - calendar conflicts > re-plans with fresh slots when the chosen slot is taken between offer and booking 146ms
+{"ts":"2026-12-04T14:28:17.394Z","level":"warn","msg":"job_failed","component":"jobs","jobId":"JOB-mx92wh9jlsf-0045","kind":"deliver_message","attempt":1,"retry":true,"error":"Microsoft Graph not configured: missing MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET, MS_MAILBOX"}
+ ✓ tests/integrations.test.ts > Microsoft 365 email (Microsoft Graph) > reports NOT CONFIGURED when selected without credentials and fails delivery loudly 68ms
+ ✓ tests/integrations.test.ts > Gmail and Google Calendar > sends an RFC 2822 message via users.messages.send using a refreshed token 64ms
+ ✓ tests/leads-jobs.test.ts > CSV export and lead report > exports every lead with the full profile columns (manager only) 586ms
+ ✓ tests/workflow.e2e.test.ts > Scenario 5 - calendar conflicts > handles a slot id that does not exist 97ms
+ ✓ tests/integrations.test.ts > Gmail and Google Calendar > checks Google free/busy before booking: a busy external calendar is treated as a conflict 203ms
+ ✓ tests/channels-privacy.test.ts > Web chat > shows a person's messages when a negotiator takes over the chat 365ms
+ ✓ tests/security.test.ts > Authentication and sessions > locks an account after 5 failed sign-ins 629ms
+ ✓ tests/leads-jobs.test.ts > CSV export and lead report > lead report HTML escapes customer-supplied text 66ms
+ ✓ tests/complete-scenario.test.ts > Complete scenario: enquiry -> qualified lead -> viewing -> follow-up (HTTP) > delivers a qualified, scheduled, followed-up buyer to the manager 1601ms
+ ✓ tests/workflow.e2e.test.ts > Scenario 6 - external API failures > transient calendar failure is retried transparently 181ms
+ ✓ tests/integrations.test.ts > Gmail and Google Calendar > converts London wall-clock time to the correct UTC offset in summer and winter 2ms
+ ✓ tests/integrations.test.ts > CRM synchronisation > pushes qualified leads to a generic CRM webhook with a verifiable HMAC signature 231ms
+ ✓ tests/channels-privacy.test.ts > Telephone (Twilio webhooks) > turns an inbound SMS into a phone-identified lead; unsigned requests are rejected 240ms
+ ✓ tests/leads-jobs.test.ts > CSV export and lead report > manager can assign a lead and the change is audited 385ms
+ ✓ tests/complete-scenario.test.ts > AI integration behaviour > when the AI API fails mid-journey the deterministic fallback completes the step and the failure is visible 116ms
+{"ts":"2026-12-04T14:28:18.007Z","level":"warn","msg":"job_failed","component":"jobs","jobId":"JOB-mx92whq98ps-0116","kind":"crm_sync","attempt":1,"retry":true,"error":"crm_webhook push_lead failed with HTTP 500: CRM down"}
+ ✓ tests/integrations.test.ts > CRM synchronisation > an external CRM outage never blocks the buyer journey (sync is retried in the background) 110ms
+ ✓ tests/workflow.e2e.test.ts > Scenario 6 - external API failures > persistent email outage fails the step without losing the booking 249ms
+ ✓ tests/workflow.e2e.test.ts > Scenario 7 - duplicate requests > ignores a redelivered message and never duplicates contacts or workflows 111ms
+ ✓ tests/leads-jobs.test.ts > Background jobs and follow-ups > deduplicates, retries transient failures with backoff, and gives up after max attempts 71ms
+ ✓ tests/leads-jobs.test.ts > Background jobs and follow-ups > recovers jobs left running by a crashed process 43ms
+ ✓ tests/security.test.ts > Authentication and sessions > logout invalidates the session server-side 364ms
+ ✓ tests/integrations.test.ts > CRM synchronisation > Reapit adapter uses client-credentials and the documented Platform API headers 124ms
+ ✓ tests/complete-scenario.test.ts > AI integration behaviour > records token usage for successful Claude calls (test double reporting usage) 38ms
+ ✓ tests/complete-scenario.test.ts > AI integration behaviour > Claude-written question emails are accepted only if they add no facts, prices, links or advice 1ms
+ ✓ tests/channels-privacy.test.ts > Telephone (Twilio webhooks) > answers calls with a disclosed speech-capture prompt and records the transcript as an enquiry 138ms
+ ✓ tests/leads-jobs.test.ts > Background jobs and follow-ups > sends one reminder when the buyer does not answer, respecting quiet hours, and cancels it if they reply 142ms
+ ✓ tests/workflow.e2e.test.ts > Scenario 7 - duplicate requests > concurrent messages from the same sender are serialised 91ms
+ ✓ tests/workflow.e2e.test.ts > Scenario 8 - human escalation and control > escalates high-impact request: I'd like to make an offer of £370,000 on RH-001 122ms
+ ✓ tests/integrations.test.ts > Staff alerts (Slack / Teams) > fans escalations out to Slack and Teams with the documented payload shapes 78ms
+ ✓ tests/integrations.test.ts > Authorised property inventory feed > imports valid listings, rejects invalid ones, and withdraws listings that disappear 61ms
+ ✓ tests/complete-scenario.test.ts > AI integration behaviour > the overview and /auth/me state OFFLINE DETERMINISTIC MODE when no API key is configured 287ms
+ ✓ tests/integrations.test.ts > Twilio SMS > sends SMS with the Messages API form contract and validates webhook signatures 52ms
+ ✓ tests/workflow.e2e.test.ts > Scenario 8 - human escalation and control > escalates high-impact request: Which mortgage would you recommend for me? 120ms
+ ✓ tests/channels-privacy.test.ts > Unsubscribe link (PECR) > GET shows a confirmation (link scanners cannot unsubscribe); POST opts out 105ms
+ ✓ tests/leads-jobs.test.ts > Background jobs and follow-ups > schedules a viewing reminder and a post-viewing follow-up; a person in control pauses them 203ms
+ ✓ tests/security.test.ts > Authorisation, CSRF and headers > blocks state-changing requests without the CSRF header 373ms
+ ✓ tests/workflow.e2e.test.ts > Scenario 8 - human escalation and control > escalates high-impact request: I want to complain about how my enquiry was handled 104ms
+ ✓ tests/channels-privacy.test.ts > Privacy: subject access, erasure, retention > exports everything held about a buyer 330ms
+ ✓ tests/leads-jobs.test.ts > Background jobs and follow-ups > opt-out stops everything: jobs cancelled, lead CLOSED, further messages blocked 92ms
+ ✓ tests/leads-jobs.test.ts > Background jobs and follow-ups > closing a lead cancels its scheduled follow-ups 52ms
+ ✓ tests/leads-jobs.test.ts > Strict budget and stretch options > never offers above-budget homes without permission; after the buyer agrees they are added and re-approved 117ms
+ ✓ tests/workflow.e2e.test.ts > Scenario 8 - human escalation and control > an offer in the very first message is escalated before any automation 44ms
+ ✓ tests/workflow.e2e.test.ts > Scenario 8 - human escalation and control > when a human takes control, AI stops acting on customer replies 197ms
+ ✓ tests/leads-jobs.test.ts > Strict budget and stretch options > a budget correction after the shortlist re-matches instead of escalating 99ms
+ ✓ tests/workflow.e2e.test.ts > Scenario 8 - human escalation and control > rejected approval hands the workflow to a human; decisions cannot be repeated 123ms
+ ✓ tests/channels-privacy.test.ts > Privacy: subject access, erasure, retention > erasure anonymises personal data, cancels tasks, keeps suppression, and needs explicit confirmation 322ms
+ ✓ tests/workflow.e2e.test.ts > Scenario 9 - workflow recovery > retry resumes the failed step without double-booking 158ms
+ ✓ tests/channels-privacy.test.ts > Privacy: subject access, erasure, retention > retention purge anonymises leads closed longer than the retention period 85ms
+ ✓ tests/channels-privacy.test.ts > Database migrations > upgrades a v1 prototype database in place and maps old lead stages to the new statuses 197ms
+ ✓ tests/complete-scenario.test.ts > AI evaluation suite (offline baseline) > runs every case through the real agents; records the known offline limitation honestly 856ms
+ ✓ tests/workflow.e2e.test.ts > Scenario 9 - workflow recovery > recovers from a failure during matching 149ms
+ ✓ tests/workflow.e2e.test.ts > Scenario 9 - workflow recovery > intake failure (CRM down) allows the webhook redelivery to be processed 90ms
+ ✓ tests/security.test.ts > Authorisation, CSRF and headers > enforces roles: viewers cannot approve, negotiators cannot export or manage users 870ms
+ ✓ tests/security.test.ts > Authorisation, CSRF and headers > sets security headers and hides the framework 74ms
+ ✓ tests/nlu.test.ts > Offline NLU - requirement extraction > extracts the demo enquiry (2 bed, £400,000) 9ms
+ ✓ tests/nlu.test.ts > Offline NLU - requirement extraction > parses budget format budget up to £400k 3ms
+ ✓ tests/nlu.test.ts > Offline NLU - requirement extraction > parses budget format max 0.4m 1ms
+ ✓ tests/nlu.test.ts > Offline NLU - requirement extraction > parses budget format we can spend around £385,000 1ms
+ ✓ tests/nlu.test.ts > Offline NLU - requirement extraction > parses budget format budget £1.2 million 1ms
+ ✓ tests/nlu.test.ts > Offline NLU - requirement extraction > does not mistake a mortgage amount for the budget 1ms
+ ✓ tests/nlu.test.ts > Offline NLU - requirement extraction > flags an implausible budget instead of using it 33ms
+ ✓ tests/nlu.test.ts > Offline NLU - requirement extraction > recognises property type, timeframe, funding and viewing preferences 6ms
+ ✓ tests/nlu.test.ts > Offline NLU - requirement extraction > maps Roehampton localities and notices out-of-area requests 2ms
+ ✓ tests/nlu.test.ts > Offline NLU - requirement extraction > reads name from sign-off and a UK mobile number 2ms
+ ✓ tests/nlu.test.ts > Offline NLU - intent classification > I'd like to make an offer of £370,000 -> offer_or_negotiation 1ms
+ ✓ tests/nlu.test.ts > Offline NLU - intent classification > Can you recommend the best mortgage for me? -> mortgage_advice 1ms
+ ✓ tests/nlu.test.ts > Offline NLU - intent classification > I want to complain about the service -> complaint 1ms
+ ✓ tests/nlu.test.ts > Offline NLU - intent classification > Can I speak to a real person please -> human_requested 1ms
+ ✓ tests/nlu.test.ts > Offline NLU - intent classification > Please unsubscribe me -> unsubscribe 1ms
+ ✓ tests/nlu.test.ts > Offline NLU - intent classification > Looking to buy a 2 bed flat -> buyer_enquiry 1ms
+ ✓ tests/nlu.test.ts > Offline NLU - intent classification > is context aware for replies 1ms
+ ✓ tests/nlu.test.ts > Offline NLU - intent classification > parses slot choices 2ms
+ ✓ tests/workflow.e2e.test.ts > HTTP API (signed in) > drives the demo through REST endpoints including the booking link 1081ms
+ ✓ tests/security.test.ts > Authorisation, CSRF and headers > rate-limits repeated sign-in attempts 2118ms
+ ✓ tests/security.test.ts > Webhook verification > accepts a correctly signed inbound email and rejects bad, missing or replayed signatures 110ms
+ ✓ tests/security.test.ts > Webhook verification > refuses to accept webhooks when no signing secret is configured 55ms
+ ✓ tests/security.test.ts > Webhook verification > unsubscribe tokens are signed and cannot be forged 1ms
+ ✓ tests/security.test.ts > Production configuration safety > refuses unsafe production settings 4ms
+ ✓ tests/security.test.ts > Production configuration safety > development tools and the simulator endpoint do not exist when dev tools are off 227ms
+ ✓ tests/security.test.ts > Production configuration safety > never exposes secrets through the API 249ms
+ ✓ tests/agents.test.ts > Tool gateway (least privilege, validation, retry, audit) > denies tools outside an agent's allow-list 53ms
+ ✓ tests/agents.test.ts > Tool gateway (least privilege, validation, retry, audit) > validates tool input before touching the mock system 40ms
+ ✓ tests/agents.test.ts > Tool gateway (least privilege, validation, retry, audit) > retries transient failures with backoff and succeeds 52ms
+ ✓ tests/agents.test.ts > Tool gateway (least privilege, validation, retry, audit) > gives up after 3 attempts and surfaces SERVICE_UNAVAILABLE 62ms
+ ✓ tests/agents.test.ts > Tool gateway (least privilege, validation, retry, audit) > does not retry non-transient errors 42ms
+ ✓ tests/agents.test.ts > Tool gateway (least privilege, validation, retry, audit) > exposes JSON-schema tool definitions to the LLM per agent 55ms
+ ✓ tests/agents.test.ts > Scheduling logic > respects property windows, customer preferences and negotiator diaries 6ms
+ ✓ tests/agents.test.ts > Scheduling logic > returns nothing when preferences cannot be met 5ms
+ ✓ tests/agents.test.ts > Matching and qualification helpers > ranks within-budget and preferred-area listings first 40ms
+ ✓ tests/security.test.ts > Negotiator management > admins can add, rename and deactivate negotiators; inactive ones are not offered for viewings 367ms
+ ✓ tests/agents.test.ts > Matching and qualification helpers > computes missing required fields and merges without losing known facts 6ms
+ ✓ tests/agents.test.ts > LLM agent loop (tool calling, self-correction, fallback) > executes real tool calls, returns tool errors to the model and accepts a valid result 53ms
+ ✓ tests/agents.test.ts > LLM agent loop (tool calling, self-correction, fallback) > rejects an invalid structured result and lets the model correct it 40ms
+ ✓ tests/agents.test.ts > LLM agent loop (tool calling, self-correction, fallback) > denies a forbidden tool requested by the model 37ms
+ ✓ tests/agents.test.ts > LLM agent loop (tool calling, self-correction, fallback) > falls back to the deterministic policy when the LLM fails or refuses 94ms
+ ✓ tests/simulator-identity.test.ts > Customer simulator identity (bug: Demo 1 kept the name 'Jordan') > every template uses the currently selected identity, never a hard-coded name 8ms
+ ✓ tests/simulator-identity.test.ts > Customer simulator identity (bug: Demo 1 kept the name 'Jordan') > derives a consistent email and first name from the chosen name 6ms
+ ✓ tests/simulator-identity.test.ts > Customer simulator identity (bug: Demo 1 kept the name 'Jordan') > name, email, signature, CRM contact and conversation stay consistent end to end 181ms
+ ✓ tests/security.test.ts > Demo accounts (assessment mode) > are available in demo mode and never in production 395ms
+
+ Test Files  10 passed (10)
+      Tests  132 passed (132)
+   Start at  14:28:07
+   Duration  15.72s (import 57%, tests 27%, transform 15%, worker 1%)
+

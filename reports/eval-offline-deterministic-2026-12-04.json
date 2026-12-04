@@ -1,0 +1,432 @@
+{
+  "ranAt": "2026-12-04T14:28:02.113Z",
+  "mode": "offline-deterministic",
+  "results": [
+    {
+      "id": "first-enquiry-basic",
+      "passed": true,
+      "checks": [
+        {
+          "field": "intent",
+          "expected": "buyer_enquiry",
+          "actual": "buyer_enquiry",
+          "ok": true
+        },
+        {
+          "field": "maxBudget",
+          "expected": 400000,
+          "actual": 400000,
+          "ok": true
+        },
+        {
+          "field": "minBedrooms",
+          "expected": 2,
+          "actual": 2,
+          "ok": true
+        }
+      ],
+      "mode": "offline-deterministic"
+    },
+    {
+      "id": "full-qualification-reply",
+      "passed": true,
+      "checks": [
+        {
+          "field": "intent",
+          "expected": "info_reply",
+          "actual": "info_reply",
+          "ok": true
+        },
+        {
+          "field": "maxBudget",
+          "expected": 400000,
+          "actual": 400000,
+          "ok": true
+        },
+        {
+          "field": "propertyType",
+          "expected": "either",
+          "actual": "either",
+          "ok": true
+        },
+        {
+          "field": "timeframe",
+          "expected": "within 3 months",
+          "actual": "within 3 months",
+          "ok": true
+        },
+        {
+          "field": "mortgageStatus",
+          "expected": "mortgage_in_principle",
+          "actual": "mortgage_in_principle",
+          "ok": true
+        },
+        {
+          "field": "preferredAreas",
+          "expected": [
+            "Roehampton Village"
+          ],
+          "actual": [
+            "Roehampton Village"
+          ],
+          "ok": true
+        },
+        {
+          "field": "viewingPreferences",
+          "expected": [
+            "weekday_evening",
+            "saturday"
+          ],
+          "actual": [
+            "weekday_evening",
+            "saturday"
+          ],
+          "ok": true
+        }
+      ],
+      "mode": "offline-deterministic"
+    },
+    {
+      "id": "budget-k-notation",
+      "passed": true,
+      "checks": [
+        {
+          "field": "intent",
+          "expected": "buyer_enquiry",
+          "actual": "buyer_enquiry",
+          "ok": true
+        },
+        {
+          "field": "maxBudget",
+          "expected": 650000,
+          "actual": 650000,
+          "ok": true
+        },
+        {
+          "field": "minBedrooms",
+          "expected": 3,
+          "actual": 3,
+          "ok": true
+        },
+        {
+          "field": "propertyType",
+          "expected": "house",
+          "actual": "house",
+          "ok": true
+        },
+        {
+          "field": "mortgageStatus",
+          "expected": "cash_buyer",
+          "actual": "cash_buyer",
+          "ok": true
+        },
+        {
+          "field": "timeframe",
+          "expected": "asap",
+          "actual": "asap",
+          "ok": true
+        }
+      ],
+      "mode": "offline-deterministic"
+    },
+    {
+      "id": "mortgage-amount-not-budget",
+      "passed": true,
+      "checks": [
+        {
+          "field": "maxBudget",
+          "expected": 380000,
+          "actual": 380000,
+          "ok": true
+        },
+        {
+          "field": "mortgageStatus",
+          "expected": "mortgage_in_principle",
+          "actual": "mortgage_in_principle",
+          "ok": true
+        },
+        {
+          "field": "propertyType",
+          "expected": "flat",
+          "actual": "flat",
+          "ok": true
+        }
+      ],
+      "mode": "offline-deterministic"
+    },
+    {
+      "id": "deposit-volunteered-not-budget",
+      "passed": true,
+      "checks": [
+        {
+          "field": "maxBudget",
+          "expected": 350000,
+          "actual": 350000,
+          "ok": true
+        },
+        {
+          "field": "mortgageStatus",
+          "expected": "needs_mortgage",
+          "actual": "needs_mortgage",
+          "ok": true
+        },
+        {
+          "field": "depositInfo",
+          "expected": "10% deposit (volunteered by buyer)",
+          "actual": "10% deposit (volunteered by buyer)",
+          "ok": true
+        }
+      ],
+      "mode": "offline-deterministic"
+    },
+    {
+      "id": "correction-budget-up",
+      "passed": true,
+      "checks": [
+        {
+          "field": "maxBudget",
+          "expected": 450000,
+          "actual": 450000,
+          "ok": true
+        },
+        {
+          "field": "minBedrooms",
+          "expected": 3,
+          "actual": 3,
+          "ok": true
+        }
+      ],
+      "mode": "offline-deterministic"
+    },
+    {
+      "id": "correction-instead-of",
+      "passed": true,
+      "checks": [
+        {
+          "field": "maxBudget",
+          "expected": 420000,
+          "actual": 420000,
+          "ok": true
+        }
+      ],
+      "mode": "offline-deterministic"
+    },
+    {
+      "id": "implausible-budget",
+      "passed": true,
+      "checks": [
+        {
+          "field": "maxBudget",
+          "expected": null,
+          "actual": null,
+          "ok": true
+        },
+        {
+          "field": "minBedrooms",
+          "expected": 2,
+          "actual": 2,
+          "ok": true
+        }
+      ],
+      "mode": "offline-deterministic"
+    },
+    {
+      "id": "out-of-area",
+      "passed": true,
+      "checks": [
+        {
+          "field": "maxBudget",
+          "expected": 400000,
+          "actual": 400000,
+          "ok": true
+        },
+        {
+          "field": "outOfAreaMentions",
+          "expected": [
+            "wimbledon"
+          ],
+          "actual": [
+            "wimbledon"
+          ],
+          "ok": true
+        }
+      ],
+      "mode": "offline-deterministic"
+    },
+    {
+      "id": "offer",
+      "passed": true,
+      "checks": [
+        {
+          "field": "intent",
+          "expected": "offer_or_negotiation",
+          "actual": "offer_or_negotiation",
+          "ok": true
+        }
+      ],
+      "mode": "offline-deterministic"
+    },
+    {
+      "id": "mortgage-advice",
+      "passed": true,
+      "checks": [
+        {
+          "field": "intent",
+          "expected": "mortgage_advice",
+          "actual": "mortgage_advice",
+          "ok": true
+        }
+      ],
+      "mode": "offline-deterministic"
+    },
+    {
+      "id": "human-request",
+      "passed": true,
+      "checks": [
+        {
+          "field": "intent",
+          "expected": "human_requested",
+          "actual": "human_requested",
+          "ok": true
+        }
+      ],
+      "mode": "offline-deterministic"
+    },
+    {
+      "id": "complaint",
+      "passed": true,
+      "checks": [
+        {
+          "field": "intent",
+          "expected": "complaint",
+          "actual": "complaint",
+          "ok": true
+        }
+      ],
+      "mode": "offline-deterministic"
+    },
+    {
+      "id": "opt-out",
+      "passed": true,
+      "checks": [
+        {
+          "field": "intent",
+          "expected": "unsubscribe",
+          "actual": "unsubscribe",
+          "ok": true
+        }
+      ],
+      "mode": "offline-deterministic"
+    },
+    {
+      "id": "slot-choice",
+      "passed": true,
+      "checks": [
+        {
+          "field": "intent",
+          "expected": "slot_selection",
+          "actual": "slot_selection",
+          "ok": true
+        }
+      ],
+      "mode": "offline-deterministic"
+    },
+    {
+      "id": "stretch-consent",
+      "passed": true,
+      "checks": [
+        {
+          "field": "intent",
+          "expected": "stretch_consent",
+          "actual": "stretch_consent",
+          "ok": true
+        },
+        {
+          "field": "stretchConsent",
+          "expected": true,
+          "actual": true,
+          "ok": true
+        }
+      ],
+      "mode": "offline-deterministic"
+    },
+    {
+      "id": "studio",
+      "passed": true,
+      "checks": [
+        {
+          "field": "minBedrooms",
+          "expected": 0,
+          "actual": 0,
+          "ok": true
+        },
+        {
+          "field": "propertyType",
+          "expected": "flat",
+          "actual": "flat",
+          "ok": true
+        },
+        {
+          "field": "maxBudget",
+          "expected": 250000,
+          "actual": 250000,
+          "ok": true
+        },
+        {
+          "field": "mortgageStatus",
+          "expected": "needs_mortgage",
+          "actual": "needs_mortgage",
+          "ok": true
+        }
+      ],
+      "mode": "offline-deterministic"
+    },
+    {
+      "id": "words-number-budget",
+      "passed": false,
+      "checks": [
+        {
+          "field": "maxBudget",
+          "expected": 390000,
+          "actual": null,
+          "ok": false
+        },
+        {
+          "field": "minBedrooms",
+          "expected": 2,
+          "actual": 2,
+          "ok": true
+        }
+      ],
+      "mode": "offline-deterministic"
+    },
+    {
+      "id": "salary-not-budget",
+      "passed": true,
+      "checks": [
+        {
+          "field": "maxBudget",
+          "expected": 300000,
+          "actual": 300000,
+          "ok": true
+        },
+        {
+          "field": "minBedrooms",
+          "expected": 1,
+          "actual": 1,
+          "ok": true
+        },
+        {
+          "field": "propertyType",
+          "expected": "flat",
+          "actual": "flat",
+          "ok": true
+        }
+      ],
+      "mode": "offline-deterministic"
+    }
+  ],
+  "passed": 18,
+  "total": 19,
+  "fieldAccuracy": 0.9782608695652174
+}

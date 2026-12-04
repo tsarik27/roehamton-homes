@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Buying in Roehampton - enquiry</title>
+  <link rel="stylesheet" href="styles.css?v=2.1.1" />
+</head>
+<body class="public">
+  <main style="max-width:620px;margin:0 auto;padding:32px 18px">
+    <h1>Looking to buy in Roehampton?</h1>
+    <p class="muted">Tell us what you are looking for. We will reply with suitable homes and viewing times. <a href="chat.html">Prefer to chat?</a></p>
+    <form id="f" class="panel" novalidate>
+      <label for="name">Your name</label><input id="name" required maxlength="120" autocomplete="name">
+      <label for="email">Email</label><input id="email" type="email" required autocomplete="email">
+      <label for="phone">Phone (optional)</label><input id="phone" type="tel" autocomplete="tel">
+      <label for="pref">How should we contact you?</label><select id="pref"><option value="email">Email</option><option value="phone">Phone call</option><option value="sms">Text message</option></select>
+      <label for="msg">What are you looking for? (area, bedrooms, budget, when you want to move)</label><textarea id="msg" required minlength="5" maxlength="5000"></textarea>
+      <input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <p class="small"><input type="checkbox" id="privacy" style="width:auto" required aria-describedby="privacy-l"> <label for="privacy" id="privacy-l" style="display:inline;font-weight:400">I have read the <a href="privacy.html" target="_blank">privacy notice</a>.</label></p>
+      <p class="small"><input type="checkbox" id="mkt" style="width:auto"> <label for="mkt" style="display:inline;font-weight:400">Also send me new Roehampton listings by email (optional - you can unsubscribe at any time).</label></p>
+      <p class="small muted">We do not give mortgage, legal or financial advice. Please do not send bank details or ID documents through this form.</p>
+      <button class="btn" type="submit" style="margin-top:10px">Send enquiry</button>
+      <p id="out" role="status" style="margin-top:12px"></p>
+    </form>
+  </main>
+  <script type="module" src="enquire.js"></script>
+</body>
+</html>

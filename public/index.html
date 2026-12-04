@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roehampton Homes - buyer lead platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=2.1.1" />
+</head>
+<body>
+  <div id="login" class="login" hidden>
+    <form class="panel" id="login-form" autocomplete="on">
+      <div class="brand dark">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M4 28V13l12-9 12 9v15h-8v-9h-8v9z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+        <div><strong>Roehampton Homes</strong><span>Buyer lead platform</span></div>
+      </div>
+      <h1>Sign in</h1>
+      <label for="l-email">Email</label><input id="l-email" type="email" autocomplete="username" required>
+      <label for="l-pass">Password</label><input id="l-pass" type="password" autocomplete="current-password" required>
+      <p id="login-error" class="err" role="alert"></p>
+      <button class="btn" type="submit" style="width:100%;margin-top:12px">Sign in</button>
+      <div id="demo-hint" class="banner human small" hidden style="margin-top:14px"></div>
+    </form>
+  </div>
+  <div class="shell" id="shell" hidden>
+    <nav class="rail" aria-label="Main">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 28V13l12-9 12 9v15h-8v-9h-8v9z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+        <div><strong>Roehampton Homes</strong><span>Buyer lead platform</span></div>
+      </div>
+      <span class="rail-h">Work</span>
+      <a href="#/overview" data-view="overview">Overview</a>
+      <a href="#/leads" data-view="leads">All leads</a>
+      <a href="#/priority" data-view="priority">High priority <b id="prioCount" class="count" hidden></b></a>
+      <a href="#/approvals" data-view="approvals">Approvals <b id="approvalCount" class="count" hidden></b></a>
+      <a href="#/journeys" data-view="journeys">Customer journeys</a>
+      <a href="#/conversations" data-view="conversations">Conversations</a>
+      <a href="#/followups" data-view="followups">Follow-up tasks</a>
+      <span class="rail-h">Homes &amp; diary</span>
+      <a href="#/properties" data-view="properties">Property inventory</a>
+      <a href="#/matching" data-view="matching">Property matching</a>
+      <a href="#/calendar" data-view="calendar">Viewing calendar</a>
+      <span class="rail-h">Records</span>
+      <a href="#/crm" data-view="crm">CRM contacts</a>
+      <a href="#/activity" data-view="activity">Agent activity</a>
+      <span class="rail-h" data-min-role="manager">Administration</span>
+      <a href="#/integrations" data-view="integrations" data-min-role="manager">Integrations</a>
+      <a href="#/system" data-view="system" data-min-role="manager">System health</a>
+      <a href="#/settings" data-view="settings">Settings</a>
+      <a href="#/users" data-view="users" data-min-role="admin">Users</a>
+      <span class="rail-h" data-dev>Testing</span>
+      <a href="#/customer" data-view="customer" data-dev>Customer simulator</a>
+      <a href="#/dev" data-view="dev" data-dev data-min-role="admin">Faults &amp; reset</a>
+      <div class="rail-foot">
+        <p id="me"></p>
+        <p><button class="linkbtn" id="logout">Sign out</button></p>
+      </div>
+    </nav>
+    <div class="main-wrap">
+      <div id="modebar" class="modebar" role="status"></div>
+      <main id="main" tabindex="-1"><p class="muted">Loading…</p></main>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js?v=2.1.1"></script>
+</body>
+</html>

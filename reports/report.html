@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Roehampton Homes AI Buyer-Lead Platform - Final Report (v2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 17mm 16mm 17mm 16mm; }
+  :root { --park:#1f4d3a; --slate:#34557a; --amber:#c98a0c; --ink:#1d2420; --muted:#5b665f; --rule:#d7ddd8; --tint:#eef3ef; --bad:#a3362a; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif; color: var(--ink); font-size: 10pt; line-height: 1.5; margin: 0; }
+  h1, h2, h3 { line-height: 1.2; color: var(--park); }
+  h2 { font-size: 16.5pt; margin: 0 0 4mm; break-after: avoid; }
+  h2 .n { display:inline-block; min-width: 11mm; color: var(--muted); font-weight: 500; }
+  h3 { font-size: 11.3pt; margin: 5mm 0 2mm; break-after: avoid; color: var(--ink); }
+  p { margin: 0 0 2.5mm; }
+  section { break-before: page; }
+  section.flow { break-before: auto; margin-top: 8mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 8.7pt; }
+  th, td { text-align: left; vertical-align: top; padding: 1.5mm 2mm; border-bottom: 0.3mm solid var(--rule); }
+  th { background: var(--tint); color: var(--park); font-weight: 600; }
+  tr { break-inside: avoid; }
+  code { font-family: Consolas, monospace; font-size: 8.4pt; background: #f2f4f2; padding: 0 1mm; border-radius: 1mm; }
+  ul { margin: 0 0 3mm; padding-left: 5mm; } ol { margin: 0 0 3mm; padding-left: 8mm; } li { margin-bottom: 1mm; }
+  .note { border-left: 1.2mm solid var(--amber); background: #fbf5e8; padding: 2.5mm 4mm; margin: 3mm 0 4mm; font-size: 9.3pt; }
+  .info { border-left: 1.2mm solid var(--slate); background: #eef2f7; padding: 2.5mm 4mm; margin: 3mm 0 4mm; font-size: 9.3pt; }
+  figure { margin: 3mm 0 5mm; break-inside: avoid; }
+  figure img { width: 100%; border: 0.3mm solid var(--rule); border-radius: 1.5mm; display: block; }
+  figcaption { font-size: 8.5pt; color: var(--muted); margin-top: 1.5mm; }
+  .mermaid { display: flex; justify-content: center; margin: 3mm 0; }
+  .mermaid svg { max-width: 100% !important; max-height: 200mm; height: auto; }
+  .mermaid img.diagram { max-width: 100% !important; max-height: 200mm; height: auto; object-fit: contain; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 4mm 0 5mm; }
+  .kpi { border-top: 1mm solid var(--park); padding: 2mm 0 0; }
+  .kpi b { display: block; font-size: 17pt; color: var(--park); line-height: 1.1; }
+  .kpi span { font-size: 8.3pt; color: var(--muted); }
+  .ok { color: var(--park); font-weight: 700; } .no { color: var(--bad); font-weight: 700; } .part { color: #8a5d00; font-weight: 700; }
+  .cover { height: 258mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; }
+  .cover .line { display: flex; align-items: center; margin: 10mm 0 6mm; }
+  .cover .stop { width: 6mm; height: 6mm; border-radius: 50%; border: 1.3mm solid var(--park); background: #fff; flex: none; }
+  .cover .stop.h { border-color: var(--amber); }
+  .cover .seg { height: 1.6mm; background: var(--park); flex: 1; }
+  .cover .labels { display: flex; justify-content: space-between; font-size: 8pt; color: var(--muted); }
+  .cover h1 { font-size: 29pt; margin: 0 0 4mm; letter-spacing: -0.02em; }
+  .cover .sub { font-size: 12.5pt; color: var(--muted); max-width: 155mm; }
+  .cover .meta td { border: none; padding: 1mm 4mm 1mm 0; font-size: 9.3pt; }
+  .toc ol { columns: 2; column-gap: 10mm; font-size: 9.5pt; padding-left: 6mm; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div>
+    <p style="color:var(--muted);font-weight:600;margin-bottom:14mm">Final project report &nbsp;|&nbsp; assessment release v2.1.0 &nbsp;|&nbsp; 4 December 2026</p>
+    <h1>Roehampton Homes:<br>AI buyer-lead platform</h1>
+    <p class="sub">From a demonstration prototype to an integration-ready product that receives buyer enquiries, qualifies buyers with AI, builds complete lead profiles, matches authorised listings, coordinates viewings and delivers ready leads to estate agency managers.</p>
+    <div class="line"><span class="stop"></span><span class="seg"></span><span class="stop"></span><span class="seg"></span><span class="stop"></span><span class="seg"></span><span class="stop h"></span><span class="seg"></span><span class="stop"></span><span class="seg"></span><span class="stop"></span></div>
+    <div class="labels"><span>Enquiry</span><span>Qualify</span><span>Score</span><span>Approve</span><span>View</span><span>Follow up</span></div>
+  </div>
+  <div>
+    <div class="note"><b>Honest status.</b> All features are implemented and 132 of 132 automated tests pass. The platform runs in <b>offline deterministic mode</b> with <b>DEMO DATA</b> listings. <b>No real email, calendar, CRM, telephony or AI provider account has been connected</b>; adapters are contract-tested against local fakes built from official documentation. It is <b>not yet production-ready</b>; section 18 lists exactly why.</div>
+    <table class="meta">
+      <tr><td><b>First market</b></td><td>Roehampton, London SW15 (configurable for more markets)</td></tr>
+      <tr><td><b>Stack</b></td><td>TypeScript, Node.js 24, Express 5, SQLite (node:sqlite, migrations), Zod 4, Anthropic SDK, Vitest</td></tr>
+      <tr><td><b>Tests</b></td><td>132/132 passing; offline AI evaluation 18/19; type-check clean; 0 production vulnerabilities</td></tr>
+      <tr><td><b>Owner actions</b></td><td><code>USER_ACTION_PLAN.pdf</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="toc" style="break-after:page">
+  <h2>Contents</h2>
+  <ol>
+    <li>Executive summary</li><li>The product</li><li>Implementation audit</li><li>Customer simulator bug fix</li>
+    <li>Workflow</li><li>Architecture</li><li>AI agents</li><li>Live and offline AI</li>
+    <li>Leads and CRM</li><li>Matching and listings</li><li>Communication channels</li><li>Integrations</li>
+    <li>Calendar and follow-ups</li><li>Security and privacy</li><li>Database and deployment</li><li>Dashboard</li>
+    <li>Testing and results</li><li>Production readiness</li><li>Limitations and risks</li><li>Owner actions and conclusion</li>
+  </ol>
+  <p style="margin-top:8mm;font-size:9pt;color:var(--muted)">Status terms used throughout: <b>implemented</b>, <b>tested locally</b>, <b>contract-tested against a local fake</b> of the provider API, <b>tested with sandbox credentials</b>, <b>tested with the real provider</b>, <b>mock only</b>, <b>not implemented</b>, <b>blocked by external access or credentials</b>.</p>
+</div>
+
+<section style="break-before:auto">
+<h2><span class="n">1</span>Executive summary</h2>
+<p>The business value is not a chatbot. It is <b>qualified, structured and actionable buyers delivered to the agency's managers</b>. A buyer contacts the agency through the website form, web chat, email, SMS or a phone call. The platform:</p>
+<ul>
+  <li>identifies the buyer (or recognises a returning one) and opens a lead</li>
+  <li>asks only for what is missing (budget, property type, bedrooms, timeline, funding <i>position</i>, never giving advice)</li>
+  <li>scores the lead with an explanation</li>
+  <li>matches authorised listings strictly within budget</li>
+  <li>waits for a person to approve the shortlist</li>
+  <li>books a conflict-free viewing, confirms it, and follows up on a schedule</li>
+</ul>
+<p>The CRM record, next action and follow-up date stay current throughout, and a manager can take over at any time.</p>
+<div class="kpis">
+  <div class="kpi"><b>132/132</b><span>automated tests passing</span></div>
+  <div class="kpi"><b>18/19</b><span>offline AI evaluation cases</span></div>
+  <div class="kpi"><b>11</b><span>provider adapters (contract-tested)</span></div>
+  <div class="kpi"><b>18</b><span>dashboard pages, role-based</span></div>
+</div>
+<div class="info">The remaining work needs the owner's accounts, money, decisions and third-party approvals: an Anthropic key, Microsoft 365 or Google, a CRM partner, authorised listings, Twilio, hosting, the ICO and legal review. The software side of each is built.</div>
+</section>
+
+<section>
+<h2><span class="n">2</span>The product</h2>
+<table>
+<tr><th>Step</th><th>What the platform does</th><th>Who decides</th></tr>
+<tr><td>1-3</td><td>Receives the enquiry on any channel; finds or creates the contact (de-duplicated by email and phone); opens or reuses the lead</td><td>AI Receptionist</td></tr>
+<tr><td>4-6</td><td>Extracts requirements, budget, timeline and funding position; applies corrections ("actually £450k"); asks only missing questions; never asks for deposit amounts</td><td>AI Qualification</td></tr>
+<tr><td>7-9</td><td>Searches authorised listings in the market, strictly within budget, with explainable reasons; stretch options only with the buyer's consent</td><td>AI Matching plus guardrails</td></tr>
+<tr><td>-</td><td>Shortlist sent only after approval</td><td><b>Person</b></td></tr>
+<tr><td>10-11</td><td>Offers real free slots; checks the external calendar; books in one transaction; confirms</td><td>Scheduling (deterministic)</td></tr>
+<tr><td>12</td><td>Reminders, viewing reminders and post-viewing feedback on a schedule (quiet hours, cancelled on reply, opt-out or takeover)</td><td>Communications / Follow-up</td></tr>
+<tr><td>13-15</td><td>Updates the CRM, the score, the next action and the follow-up date; syncs the external CRM; alerts the manager</td><td>Lead service (rules)</td></tr>
+<tr><td>16</td><td>Takeover, messaging, close, opt-out, erasure</td><td><b>Person</b></td></tr>
+</table>
+<p>Offers, mortgage or legal questions, complaints and requests for a person always go to a person.</p>
+</section>
+
+<section>
+<h2><span class="n">3</span>Implementation audit</h2>
+<p>The whole v1 prototype was audited (<code>docs/IMPLEMENTATION_AUDIT.md</code>). Main findings and their resolution:</p>
+<table>
+<tr><th>v1 finding</th><th>Severity</th><th>v2 resolution</th></tr>
+<tr><td>Simulator "Demo 1" hard-coded the name Jordan; identity inconsistent</td><td class="no">Broken</td><td>Templates built from the selected identity; email derived from the name; tested</td></tr>
+<tr><td>No authentication; admin reset and fault injection open to anyone</td><td class="no">Unsafe</td><td>Sign-in, sessions, 4 roles, CSRF, rate limits; dev tools absent in production</td></tr>
+<tr><td>Approver name supplied by the client</td><td class="no">Unsafe</td><td>The identity comes from the session</td></tr>
+<tr><td>Unsigned inbound webhook</td><td class="no">Unsafe</td><td>HMAC with a replay window; Twilio and Graph verification</td></tr>
+<tr><td>All systems mocks; no real adapters</td><td class="part">Mock only</td><td>11 provider adapters plus an outbox and jobs; mocks retained for development, clearly labelled</td></tr>
+<tr><td>Over-budget homes shown by default</td><td class="part">Behaviour</td><td>Strict budget; stretch options only with consent</td></tr>
+<tr><td>No lead scoring, statuses, CSV or report</td><td class="part">Missing</td><td>Lead service with 11 statuses and an explainable score</td></tr>
+<tr><td>No scheduler; manual follow-up only</td><td class="part">Missing</td><td>Persistent job queue with recovery</td></tr>
+<tr><td>No migrations, privacy tools, deployment or health checks</td><td class="part">Missing</td><td>Implemented</td></tr>
+</table>
+</section>
+
+<section>
+<h2><span class="n">4</span>Customer simulator bug fix</h2>
+<p><b>Bug:</b> after changing the customer name, "Demo 1" still signed the email "Jordan", so the signature, the CRM name and the conversation disagreed. A second defect, found while testing the fix: changing the name re-rendered the page and swallowed the next click.</p>
+<p><b>Fix:</b></p>
+<ul>
+  <li>All templates are functions of the selected identity (<code>public/presets.js</code>).</li>
+  <li>The email is derived from the name unless the user typed one.</li>
+  <li>Only the mailbox panel refreshes.</li>
+  <li>"Resend" is cleared when the identity changes.</li>
+  <li>Auto-refresh never touches pages with forms.</li>
+  <li>Release v2.1.0 also fixed: demo messages are labelled <b>simulated</b>, never "sent"; documented demo sign-in for reviewers (never created in production); accessible form labels.</li>
+</ul>
+<p><b>Verified:</b> three automated tests, and manually in the browser: the name was changed to "Nadia Silva", the email became nadia.silva@example.com, the signature reads "Nadia", and the agency replied "Dear Nadia Silva (fictional)".</p>
+<figure><img src="../docs/screenshots/v2/09-simulator-identity-fixed.jpg" alt="Simulator after the fix"><figcaption>Figure 1. Customer simulator after the fix: identity, email, signature and the agency's reply agree.</figcaption></figure>
+</section>
+
+<section>
+<h2><span class="n">5</span>Workflow</h2>
+<pre class="mermaid">
+flowchart TD
+  A[Enquiry: form, chat, email, SMS, call] --> R[Receptionist: contact, open lead, intent]
+  R --> X{Offer, advice, complaint, person?}
+  X -- Yes --> H[Escalate to a person]
+  R --> U{Unsubscribe?}
+  U -- Yes --> O[Opt-out: close, cancel tasks, confirm]
+  X -- No --> Q[Qualification: requirements and corrections]
+  Q --> M1{Complete?}
+  M1 -- No --> ASK[Ask missing only] --> REM[Reminder after 48 h]
+  M1 -- Yes --> MA[Matching: strict budget]
+  MA --> G{Any within budget?}
+  G -- No --> NM[No match: nurture, staff alerted]
+  G -- Yes --> AP[Person approves shortlist]
+  AP --> S[Shortlist and slots sent]
+  S --> B[Buyer picks: calendar check, book]
+  B --> C[Confirm, alert negotiator, viewing reminder]
+  C --> F[Post-viewing follow-up]
+  S -. buyer allows stretch .-> MA
+</pre>
+</section>
+
+<section>
+<h2><span class="n">6</span>Architecture</h2>
+<pre class="mermaid">
+flowchart LR
+  WEB[Website form] --> API
+  CHAT[Web chat] --> API
+  MAIL[Email] --> API
+  TEL[SMS and voice] --> API
+  STAFF[Staff dashboard] --> API
+  API[API: auth, roles, CSRF, rate limits, signed webhooks] --> ORC[Orchestrator]
+  ORC --> AG[5 agents]
+  AG --> GW[Tool gateway]
+  AG -.-> CLAUDE[Claude API]
+  GW --> DB[(SQLite system of record)]
+  ORC --> LEADS[Lead service]
+  JOBS[Job runner] --> PROV[Provider adapters]
+  PROV --> EXT[Microsoft 365, Google, Reapit, Alto, webhook CRM, feed, Twilio, Slack, Teams]
+  JOBS --> DB
+</pre>
+<p>The platform's database is the system of record. External providers are reached only through adapters and background jobs:</p>
+<ul>
+  <li>An outbox for every message.</li>
+  <li>CRM and calendar sync, and property sync.</li>
+</ul>
+<p>As a result a provider outage never loses an enquiry or blocks a journey, and the same code path serves the local mocks and the real providers.</p>
+</section>
+
+<section>
+<h2><span class="n">7</span>AI agents</h2>
+<table>
+<tr><th>Agent</th><th>Responsibility</th><th>Tools (least privilege)</th><th>Deterministic guardrails</th></tr>
+<tr><td>Receptionist</td><td>Intake, returning customers, contact and lead, intent</td><td>crm_find/create/update_contact, crm_find_open_lead, crm_create_lead, crm_add_note</td><td>One open lead per contact (unique index); escalation intents</td></tr>
+<tr><td>Qualification</td><td>Profile, corrections, gaps, readiness</td><td>crm_update_lead (requirements only), crm_add_note, document_create</td><td>Missing fields recomputed; consent only if explicitly stated; budget never taken from mortgage, deposit or salary amounts</td></tr>
+<tr><td>Matching</td><td>Search, rank, explain</td><td>property_search (locked to the market), property_get</td><td>Every property re-checked: available, market, ≤ budget, beds, type</td></tr>
+<tr><td>Scheduling</td><td>Slots, external free/busy, booking</td><td>calendar_*</td><td>Transactional booking; conflict → re-plan</td></tr>
+<tr><td>Communications / Follow-up</td><td>All buyer messages, reminders, feedback, opt-out confirmation</td><td>email_send (only this agent), notify_staff, document_create</td><td>Templates from data; Claude may only phrase questions (validated)</td></tr>
+<tr><td>Orchestrator</td><td>State, approvals, escalation, retries, follow-up scheduling</td><td>-</td><td>Lead status set only by rules; locks; deduplication</td></tr>
+</table>
+<p>The LLM never decides the next step, a lead's status, availability, prices or times. It cannot invent a successful operation either: tool results come only from the gateway.</p>
+</section>
+
+<section>
+<h2><span class="n">8</span>Live and offline AI</h2>
+<table>
+<tr><th>Capability</th><th>Status</th></tr>
+<tr><td>Configurable model (<code>CLAUDE_MODEL</code>, default claude-opus-5-5), effort, timeout, retries (SDK retries 429/5xx with backoff)</td><td>Implemented</td></tr>
+<tr><td>Secure key handling (environment only, never logged or returned; a test proves no leakage)</td><td>Implemented, tested locally</td></tr>
+<tr><td>Tool calling with Zod-validated inputs and a structured <code>submit_result</code>; self-correction via <code>is_error</code></td><td>Implemented, tested with a scripted double</td></tr>
+<tr><td>Conversation context (last 6 messages) for qualification</td><td>Implemented</td></tr>
+<tr><td>Token usage per agent and journey (<code>llm_usage</code>, Agent activity page)</td><td>Implemented, tested with a double</td></tr>
+<tr><td>Fallback to the deterministic policy on error or refusal, audited</td><td>Implemented, tested locally</td></tr>
+<tr><td>Explicit LIVE AI MODE / OFFLINE DETERMINISTIC MODE banner with the reason</td><td>Implemented, tested locally</td></tr>
+<tr><td>Claude-phrased question emails; output with prices, references, links or advice is rejected</td><td>Implemented; validator tested</td></tr>
+<tr><td>Evaluation suite: 19 realistic messages, identical scoring in both modes (<code>npm run eval</code>)</td><td>Offline run 18/19; <b>live: blocked (no key)</b></td></tr>
+</table>
+</section>
+
+<section>
+<h2><span class="n">9</span>Leads and CRM</h2>
+<p>Each lead holds:</p>
+<ul>
+  <li>name, email, phone and preferred contact method</li>
+  <li>location, property type, bedrooms, maximum budget and features</li>
+  <li>timeline and funding position, AIP and deposit (only if volunteered)</li>
+  <li>matches, viewing preferences and conversation history</li>
+  <li>status, score with explanation, assigned manager and negotiator, next action and follow-up date</li>
+</ul>
+<p>Statuses: NEW, CONTACTED, QUALIFYING, QUALIFIED, HIGH_PRIORITY, VIEWING_INTEREST, VIEWING_BOOKED, FOLLOW_UP, NURTURE, ESCALATED, CLOSED. They are derived by rules from the journey.</p>
+<figure><img src="../docs/screenshots/v2/02-all-leads.jpg" alt="All leads"><figcaption>Figure 2. All leads, sorted by score, with status, budget, funding and the next action.</figcaption></figure>
+<figure><img src="../docs/screenshots/v2/03-lead-profile.jpg" alt="Lead profile"><figcaption>Figure 3. Lead detail: the complete buyer profile and the explanation of the score (here: a cash buyer, purchase within 3 months, 3 homes matching within budget).</figcaption></figure>
+<p>Also included: CSV export (formula-injection safe), a printable lead report, notes, consent records, and duplicate prevention by email, phone and the one-open-lead index.</p>
+</section>
+
+<section>
+<h2><span class="n">10</span>Matching and listings</h2>
+<ul>
+  <li>Filters: market postcode districts (Roehampton SW15), type, bedrooms, <b>price ≤ budget</b>, availability. The ranking explains each reason.</li>
+  <li>Homes up to the configured stretch percentage (default 10%) above budget are held back. The buyer is told they exist, and they are added (and re-approved) only after the buyer replies that this is OK.</li>
+  <li>Every listing records its source (demo, agency_feed, reapit) and verification status. Listings that disappear from a feed are withdrawn automatically.</li>
+  <li>DEMO DATA is labelled in the dashboard and in every buyer message.</li>
+</ul>
+<figure><img src="../docs/screenshots/v2/04-approvals.jpg" alt="Approvals"><figcaption>Figure 4. Approval: 3 homes within £400,000; 2 above-budget homes held back until the buyer agrees. Every listing is marked DEMO DATA.</figcaption></figure>
+</section>
+
+<section>
+<h2><span class="n">11</span>Communication channels</h2>
+<table>
+<tr><th>Channel</th><th>Implementation</th><th>Status</th></tr>
+<tr><td>Website form</td><td><code>/enquire.html</code>, privacy acknowledgement, marketing consent, honeypot, idempotency key</td><td>Implemented, tested locally</td></tr>
+<tr><td>Web chat</td><td><code>/chat.html</code>; conversation stored server-side; token hashed; recoverable; staff messages shown when a person takes over</td><td>Implemented, tested locally</td></tr>
+<tr><td>Email</td><td>Outbox; threading via Message-ID; duplicate detection; delivery status and retries; unsubscribe link; Graph change notifications; Gmail polling; signed generic webhook</td><td>Implemented; contract-tested; real accounts blocked</td></tr>
+<tr><td>SMS</td><td>Twilio send and inbound with a signature check; STOP handling; phone-only contacts</td><td>Contract-tested; account blocked</td></tr>
+<tr><td>Voice</td><td>Twilio inbound call → disclosed speech capture → enquiry and staff alert</td><td>Contract-tested; account blocked</td></tr>
+</table>
+<figure><img src="../docs/screenshots/v2/08-public-enquiry-form.jpg" alt="Enquiry form"><figcaption>Figure 5. Public website enquiry form.</figcaption></figure>
+</section>
+
+<section>
+<h2><span class="n">12</span>Integrations</h2>
+<table>
+<tr><th>Provider</th><th>Implemented</th><th>Tested</th><th>Blocked by</th></tr>
+<tr><td>Anthropic Claude</td><td>Yes</td><td>Scripted double; offline eval</td><td>API key</td></tr>
+<tr><td>Microsoft 365 mail and calendar (Graph)</td><td>Yes</td><td>Contract (fake server)</td><td>Tenant, app registration, admin consent</td></tr>
+<tr><td>Gmail and Google Calendar</td><td>Yes</td><td>Contract</td><td>Workspace, OAuth client</td></tr>
+<tr><td>Generic CRM webhook (HMAC)</td><td>Yes</td><td>Contract</td><td>A receiving endpoint</td></tr>
+<tr><td>Reapit (CRM and listings)</td><td>Yes</td><td>Contract; <b>mapping unverified</b></td><td>Partner approval, sandbox</td></tr>
+<tr><td>Alto (Zoopla)</td><td>Thin adapter</td><td><b>Unverified</b></td><td>Partner programme</td></tr>
+<tr><td>Agency JSON property feed</td><td>Yes</td><td>Contract</td><td>An authorised feed</td></tr>
+<tr><td>Twilio SMS and voice</td><td>Yes</td><td>Contract and signatures</td><td>Account and UK regulatory bundle</td></tr>
+<tr><td>Slack / Teams (Workflows) / email alerts</td><td>Yes</td><td>Contract</td><td>Webhook URLs</td></tr>
+</table>
+<p>Every adapter has configuration, a read-only health check, authentication, error handling, retries, logging (<code>integration_events</code>), a dry-run test mode and an honest status on the dashboard. Nothing falls back silently from live to mock.</p>
+<figure><img src="../docs/screenshots/v2/07-integrations.jpg" alt="Integrations page"><figcaption>Figure 6. Integrations page after the health checks. AI is reported as "Selected but NOT configured"; the others are built-in or local.</figcaption></figure>
+</section>
+
+<section>
+<h2><span class="n">13</span>Calendar and follow-ups</h2>
+<p>Booking:</p>
+<ul>
+  <li>The external free/busy check runs first (Google <code>freeBusy</code> or Graph <code>getSchedule</code>).</li>
+  <li>The local transactional check-and-insert prevents double bookings.</li>
+  <li>The <code>calendar_sync</code> job then creates the event in the negotiator's calendar.</li>
+</ul>
+<p>Scheduled follow-ups (persistent, deduplicated, retried, recovered after crashes, cancelled on reply, opt-out or close, skipped while a person is in control, moved out of quiet hours):</p>
+<ul>
+  <li>a reminder 48 h after unanswered questions</li>
+  <li>a viewing reminder 24 h before the viewing</li>
+  <li>a feedback request 3 h after the viewing</li>
+</ul>
+<p>All timings are settings.</p>
+<figure><img src="../docs/screenshots/v2/06-follow-up-tasks.jpg" alt="Follow-up tasks"><figcaption>Figure 7. Follow-up tasks. The reminder due at 07:23 was moved out of quiet hours to 08:00.</figcaption></figure>
+</section>
+
+<section>
+<h2><span class="n">14</span>Security and privacy</h2>
+<div class="two"><div>
+<h3>Security</h3>
+<ul>
+  <li>scrypt password hashing; policy; lockout after 5 failures</li>
+  <li>Database sessions (HttpOnly, SameSite=Strict, Secure in production, 12 h)</li>
+  <li>Roles: viewer, negotiator, manager, admin</li>
+  <li>CSRF header; rate limits; CSP and security headers</li>
+  <li>HMAC webhooks with a replay window; Twilio signature; Graph clientState</li>
+  <li>Production refuses insecure configuration; dev tools absent</li>
+  <li>Secrets only in the environment and never returned (tested)</li>
+  <li>Full audit log</li>
+</ul></div><div>
+<h3>UK privacy capabilities</h3>
+<ul>
+  <li>Consent records with the privacy notice version</li>
+  <li>Communication preferences; opt-out by link, reply or STOP</li>
+  <li>Subject access export; erasure with suppression</li>
+  <li>Retention purge (configurable)</li>
+  <li>Privacy notice template; AI and transcription disclosure</li>
+  <li>Data minimisation: never asks for deposit, bank or ID details</li>
+</ul></div></div>
+<div class="note">Technical features do not make the agency compliant. The privacy notice, DPIA, retention, PECR approach, processor agreements and ICO registration must be reviewed with the agency's data protection adviser before real customers (<code>docs/SECURITY_AND_PRIVACY.md</code>).</div>
+</section>
+
+<section class="flow">
+<h2><span class="n">15</span>Database and deployment</h2>
+<table>
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>SQLite with numbered transactional migrations; the v1 database upgrades in place (tested)</td><td>Implemented, tested locally</td></tr>
+<tr><td>Transactions, idempotency keys, unique constraints, persistent workflow and job state, crash recovery</td><td>Implemented, tested locally</td></tr>
+<tr><td>Production build (<code>npm run build</code>) and CLI (create-user, backup, migrate)</td><td>Smoke-tested locally</td></tr>
+<tr><td>Health (<code>/healthz</code>, <code>/readyz</code>), structured JSON logs, graceful shutdown</td><td>Implemented</td></tr>
+<tr><td>Dockerfile, docker-compose with Caddy HTTPS, <code>.env.example</code>, deployment, rollback and restore guide</td><td>Written; <b>Docker not run</b> (not installed)</td></tr>
+<tr><td>PostgreSQL</td><td>Target schema only; <b>not implemented</b></td></tr>
+</table>
+</section>
+
+<section>
+<h2><span class="n">16</span>Dashboard</h2>
+<p>18 pages, each backed by real persisted operations, with loading and error states, responsive layout and role-based visibility: overview, all leads, high priority, lead detail, approvals, journeys, conversations, follow-up tasks, property inventory, property matching, viewing calendar, CRM contacts, agent activity, integrations, system health, settings, users and negotiators, plus the customer simulator and faults page (development only).</p>
+<figure><img src="../docs/screenshots/v2/01-overview.jpg" alt="Overview"><figcaption>Figure 8. Overview: buyers to call first, decisions waiting, the pipeline by status, and the AI mode banner.</figcaption></figure>
+<figure><img src="../docs/screenshots/v2/05-journey-shortlist.jpg" alt="Journey"><figcaption>Figure 9. A customer journey: route line, requirements, stretch options held back, offered slots and the booking.</figcaption></figure>
+</section>
+
+<section>
+<h2><span class="n">17</span>Testing and results</h2>
+<p>Actual run on 4 December 2026: <b>132 tests, 132 passed, 0 failed</b> (10 files). Type-check clean. <code>npm audit --omit=dev</code>: 0 vulnerabilities. Raw output: <code>reports/test-run-output.txt</code>.</p>
+<table>
+<tr><th>Required scenario</th><th>Result</th></tr>
+<tr><td>Complete scenario over HTTP: website enquiry → qualified (HIGH_PRIORITY, explained) → matches ≤ budget → manager approves → buyer chooses → viewing booked → calendar updated → confirmation delivered → manager sees the CRM record and CSV → follow-up scheduled and sent</td><td class="ok">PASS</td></tr>
+<tr><td>Duplicate enquiries (Message-ID, email case, idempotency key, concurrency)</td><td class="ok">PASS</td></tr>
+<tr><td>Invalid emails; missing information (reminder, escalation); incorrect budgets (implausible, mortgage, deposit, salary, corrections)</td><td class="ok">PASS</td></tr>
+<tr><td>No suitable properties (nurture, re-match)</td><td class="ok">PASS</td></tr>
+<tr><td>Calendar conflicts (local and external busy)</td><td class="ok">PASS</td></tr>
+<tr><td>AI API failure (fallback, audited, usage errors recorded)</td><td class="ok">PASS</td></tr>
+<tr><td>Email failure (store outage → retry; provider outage → retries → failed and manager alerted)</td><td class="ok">PASS</td></tr>
+<tr><td>CRM failure (external sync retried, journey unaffected; intake 503 then redelivery)</td><td class="ok">PASS</td></tr>
+<tr><td>Customer opt-out (closed, tasks cancelled, later sends blocked)</td><td class="ok">PASS</td></tr>
+<tr><td>Human takeover (AI silent, tasks skipped, staff messages in chat)</td><td class="ok">PASS</td></tr>
+<tr><td>Demo messages never labelled as sent (local provider gives <code>simulated</code>)</td><td class="ok">PASS</td></tr>
+<tr><td>Security (17 tests); integrations (15 contract tests); database migration</td><td class="ok">PASS</td></tr>
+<tr><td>AI evaluation, offline: 18/19 (fails "three hundred and ninety grand")</td><td class="part">Known limitation</td></tr>
+</table>
+<p><b>Not tested:</b> real provider accounts, live Claude, Docker, load, penetration, browser automation (the UI was checked manually: 18 pages, no console errors).</p>
+</section>
+
+<section>
+<h2><span class="n">18</span>Production readiness</h2>
+<p><b>Verdict: not yet production-ready; deployment-ready once the owner's actions are done.</b></p>
+<ol>
+  <li>No provider is connected with a real account.</li>
+  <li>Live AI is not evaluated.</li>
+  <li>Listings are DEMO DATA.</li>
+  <li>The legal review and ICO registration are pending.</li>
+  <li>The deployment and a restore have not been run on a server.</li>
+  <li>There has been no independent security test.</li>
+</ol>
+<p>Recommended launch: deploy with email and real listings; run a two-week pilot with approval required for every shortlist; add the Claude key and compare the live evaluation with the offline baseline; then connect the calendar and CRM.</p>
+</section>
+
+<section class="flow">
+<h2><span class="n">19</span>Limitations and risks</h2>
+<table>
+<tr><th>Risk</th><th>Mitigation</th></tr>
+<tr><td>Provider mappings (Reapit, Alto) differ from the documentation</td><td>Marked unverified; sandbox validation before go-live</td></tr>
+<tr><td>Live AI quality or cost unknown</td><td>Evaluation suite, usage tracking, validation, deterministic guardrails, fallback</td></tr>
+<tr><td>Offline language understanding gaps (numbers in words)</td><td>The buyer is asked instead of guessing; live Claude recommended</td></tr>
+<tr><td>Single-server SQLite</td><td>Backups; PostgreSQL path documented</td></tr>
+<tr><td>No SSO or MFA</td><td>Strong passwords, lockout; SSO recommended next</td></tr>
+<tr><td>Legal and regulatory interpretation</td><td>Adviser review; humans own offers, advice, AML and complaints</td></tr>
+</table>
+</section>
+
+<section class="flow">
+<h2><span class="n">20</span>Owner actions and conclusion</h2>
+<p>The owner's step-by-step plan, with official links, environment variable names, costs and approvals, is in <code>USER_ACTION_PLAN.pdf</code>. Order of work:</p>
+<ol>
+  <li>ICO and legal basics</li>
+  <li>Domain and hosting</li>
+  <li>Deployment and backups</li>
+  <li>Security set-up</li>
+  <li>Email</li>
+  <li>Authorised listings</li>
+  <li>Claude key</li>
+  <li>Calendar</li>
+  <li>Agency settings</li>
+  <li>CRM (optional)</li>
+  <li>Twilio (optional)</li>
+  <li>Adviser sign-off</li>
+</ol>
+<p>The core outcome is delivered and tested: a business can receive a buyer enquiry, have AI qualify the buyer, store a complete and scored lead profile, match suitable properties strictly within budget, coordinate a viewing and deliver the lead to a manager, with people in control of every high-impact decision. Turning it into a live service now depends on the accounts, data and approvals that only the agency can provide.</p>
+</section>
+
+<script src="../node_modules/mermaid/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({ startOnLoad: false, theme: "base", securityLevel: "strict",
+    themeVariables: { fontFamily: "Schibsted Grotesk, Segoe UI, sans-serif", fontSize: "15px", primaryColor: "#eef3ef", primaryBorderColor: "#1f4d3a", primaryTextColor: "#1d2420", lineColor: "#34557a", secondaryColor: "#fbf5e8", tertiaryColor: "#f6f8f6" },
+    htmlLabels: false, flowchart: { useMaxWidth: true, htmlLabels: false } });
+  (async () => {
+    const blocks = [...document.querySelectorAll("pre.mermaid")];
+    for (let i = 0; i < blocks.length; i++) {
+      const { svg } = await mermaid.render("diagram" + i, blocks[i].textContent.trim());
+      const div = document.createElement("div");
+      div.className = blocks[i].className;
+      div.innerHTML = svg;
+      blocks[i].replaceWith(div);
+    }
+    document.body.dataset.ready = "1";
+  })();
+</script>
+</body>
+</html>

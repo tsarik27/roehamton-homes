@@ -1,0 +1,8 @@
+# Replace with your real domain. Caddy obtains and renews the HTTPS certificate automatically.
+leads.example.co.uk {
+	encode gzip
+	reverse_proxy app:3000
+	# Development tools are disabled in production by the app itself; this is a second safeguard.
+	@dev path /api/dev/*
+	respond @dev 404
+}

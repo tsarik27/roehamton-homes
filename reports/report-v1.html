@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Roehampton Homes: AI Buyer-Enquiry Automation - Final Project Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  :root { --park:#1f4d3a; --slate:#34557a; --amber:#c98a0c; --ink:#1d2420; --muted:#5b665f; --rule:#d7ddd8; --tint:#eef3ef; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif; color: var(--ink); font-size: 10.2pt; line-height: 1.5; margin: 0; }
+  h1, h2, h3 { line-height: 1.2; color: var(--park); }
+  h2 { font-size: 17pt; margin: 0 0 4mm; padding-top: 1mm; break-after: avoid; }
+  h2 .n { display:inline-block; min-width: 11mm; color: var(--muted); font-weight: 500; }
+  h3 { font-size: 11.5pt; margin: 5mm 0 2mm; break-after: avoid; color: var(--ink); }
+  p { margin: 0 0 2.6mm; }
+  section { break-before: page; }
+  section.flow { break-before: auto; margin-top: 9mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 8.8pt; break-inside: auto; }
+  th, td { text-align: left; vertical-align: top; padding: 1.6mm 2mm; border-bottom: 0.3mm solid var(--rule); }
+  th { background: var(--tint); color: var(--park); font-weight: 600; }
+  tr { break-inside: avoid; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.6pt; background: #f2f4f2; padding: 0 1mm; border-radius: 1mm; }
+  ul { margin: 0 0 3mm; padding-left: 5mm; } li { margin-bottom: 1mm; }
+  .note { border-left: 1.2mm solid var(--amber); background: #fbf5e8; padding: 2.5mm 4mm; margin: 3mm 0 4mm; font-size: 9.4pt; }
+  .info { border-left: 1.2mm solid var(--slate); background: #eef2f7; padding: 2.5mm 4mm; margin: 3mm 0 4mm; font-size: 9.4pt; }
+  figure { margin: 3mm 0 5mm; break-inside: avoid; }
+  figure img { width: 100%; border: 0.3mm solid var(--rule); border-radius: 1.5mm; display: block; }
+  figcaption { font-size: 8.6pt; color: var(--muted); margin-top: 1.5mm; }
+  .mermaid { display: flex; justify-content: center; margin: 3mm 0; }
+  .mermaid svg { max-width: 100% !important; max-height: 222mm; height: auto; }
+  .mermaid.small svg { max-height: 165mm; }
+  .mermaid img.diagram { max-width: 100% !important; max-height: 222mm; height: auto; object-fit: contain; }
+  .mermaid.small img.diagram { max-height: 165mm; }
+  .pass { color: var(--park); font-weight: 700; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 4mm 0 5mm; }
+  .kpi { border-top: 1mm solid var(--park); padding: 2mm 0 0; }
+  .kpi b { display: block; font-size: 18pt; color: var(--park); line-height: 1.1; }
+  .kpi span { font-size: 8.4pt; color: var(--muted); }
+  /* cover */
+  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; }
+  .cover .line { display: flex; align-items: center; gap: 0; margin: 10mm 0 6mm; }
+  .cover .stop { width: 6mm; height: 6mm; border-radius: 50%; border: 1.3mm solid var(--park); background: #fff; flex: none; }
+  .cover .stop.h { border-color: var(--amber); }
+  .cover .seg { height: 1.6mm; background: var(--park); flex: 1; }
+  .cover .labels { display: flex; justify-content: space-between; font-size: 8pt; color: var(--muted); }
+  .cover h1 { font-size: 30pt; margin: 0 0 4mm; letter-spacing: -0.02em; }
+  .cover .sub { font-size: 13pt; color: var(--muted); max-width: 150mm; }
+  .cover .meta td { border: none; padding: 1mm 4mm 1mm 0; font-size: 9.5pt; }
+  .toc ol { columns: 2; column-gap: 10mm; font-size: 9.6pt; padding-left: 6mm; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div>
+    <p style="color:var(--muted);font-weight:600;margin-bottom:14mm">Final project report &nbsp;|&nbsp; 48-hour AI business automation challenge</p>
+    <h1>Roehampton Homes:<br>AI buyer-enquiry automation</h1>
+    <p class="sub">A multi-agent system that takes a home buyer in Roehampton, London SW15 from first email to a booked, confirmed viewing, with people in charge of every high-impact decision.</p>
+    <div class="line">
+      <span class="stop"></span><span class="seg"></span><span class="stop"></span><span class="seg"></span><span class="stop"></span><span class="seg"></span><span class="stop h"></span><span class="seg"></span><span class="stop"></span><span class="seg"></span><span class="stop"></span>
+    </div>
+    <div class="labels"><span>Enquiry</span><span>Qualify</span><span>Match</span><span>Approve</span><span>Book</span><span>Follow up</span></div>
+  </div>
+  <div>
+    <div class="note"><b>Simulation notice.</b> Roehampton Homes is a fictional agency. All property listings are <b>DEMO DATA</b> with fictional addresses, and all customers and staff are fictional. All external systems are mock implementations. Public facts about Roehampton and UK regulation are cited in section 3. Figures labelled <i>projection</i> are not measurements.</div>
+    <table class="meta">
+      <tr><td><b>Date</b></td><td>4 December 2026</td></tr>
+      <tr><td><b>Stack</b></td><td>TypeScript, Node.js 24, Express 5, SQLite (node:sqlite), Zod 4, Vitest, Anthropic SDK (Claude)</td></tr>
+      <tr><td><b>Status</b></td><td>Working prototype. 64 of 64 automated tests pass. Live Claude API not exercised (no key available)</td></tr>
+      <tr><td><b>Source</b></td><td><code>submission/AI_AUTOMATION_PROJECT.zip</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="toc" style="break-after:page">
+  <h2>Contents</h2>
+  <ol>
+    <li>Executive summary</li><li>Business overview</li><li>Business selection and research</li><li>Business problems</li>
+    <li>Current manual workflow</li><li>Proposed automated workflow</li><li>Actors and responsibilities</li><li>Software systems and integrations</li>
+    <li>Mock system architecture</li><li>AI agent architecture</li><li>Agent responsibilities and tool calling</li><li>Technical stack</li>
+    <li>Database and API design</li><li>Implementation details</li><li>Testing methodology</li><li>Testing results</li>
+    <li>Business benefits</li><li>Limitations and risks</li><li>Future improvements</li><li>Conclusion</li>
+  </ol>
+  <h3>Supporting documents in the repository</h3>
+  <p><code>README.md</code>, <code>docs/BUSINESS_SELECTION_REPORT.md</code>, <code>docs/BUSINESS_PROCESS.md</code>, <code>docs/PROJECT_ARCHITECTURE.md</code>, <code>docs/AI_AGENTS.md</code>, <code>docs/API_DOCUMENTATION.md</code>, <code>docs/RESEARCH_AND_SKILLS.md</code>, <code>docs/TESTING_REPORT.md</code>, <code>docs/DECISIONS_AND_LIMITATIONS.md</code>, <code>docs/PROJECT_PROGRESS.md</code>, raw test output in <code>reports/test-run-output.txt</code>.</p>
+</div>
+
+<!-- 1 -->
+<section style="break-before:auto">
+<h2><span class="n">1</span>Executive summary</h2>
+<p>This project automates the busiest administrative path in a residential sales agency: answering a buyer's enquiry, qualifying them, finding suitable homes, offering viewing times, booking the diary and following up. The business is a simulated agency, <b>Roehampton Homes</b>, serving buyers in Roehampton, London SW15.</p>
+<p>Five purpose-specific AI agents (Receptionist, Qualification, Matching, Scheduling, Communications) work under a deterministic orchestrator. Every action on a business system goes through a tool gateway that enforces per-agent permissions, validates input with Zod, retries transient failures and writes an audit log. The agents work on six functional mock systems (CRM, property database, calendar, email, notifications, documents) backed by SQLite, each exposed through a REST API and a replaceable port interface.</p>
+<p>People stay in control of every high-impact decision. A negotiator approves each shortlist before prices and listings reach a buyer; offers, mortgage questions, complaints and requests for a person are escalated; a person can take over any journey at any time.</p>
+<div class="kpis">
+  <div class="kpi"><b>5</b><span>purpose-specific agents with least-privilege tools</span></div>
+  <div class="kpi"><b>6</b><span>mock business systems with REST APIs</span></div>
+  <div class="kpi"><b>64 / 64</b><span>automated tests passing (actual run)</span></div>
+  <div class="kpi"><b>10</b><span>required failure and edge scenarios covered</span></div>
+</div>
+<p>The mandatory demo runs in the application: a fictional buyer asks for a 2-bedroom home in Roehampton up to £400,000. The system creates the CRM record, asks for the missing details, searches Roehampton stock, waits for a negotiator's approval, offers viewing slots, books the chosen slot, updates the CRM and calendar, notifies the negotiator and confirms to the buyer.</p>
+<div class="info"><b>Honest status.</b> The Claude tool-use loop is implemented with the official Anthropic SDK and tested with a scripted test double, but it was <b>not run against the live API</b> because no API key was available. All tests, the demo and the screenshots use the offline deterministic mode, which calls the same tools through the same gateway.</div>
+</section>
+
+<!-- 2 -->
+<section>
+<h2><span class="n">2</span>Business overview</h2>
+<p><b>Roehampton Homes</b> (simulated) is a small independent sales agency with two negotiators and a sales manager. It sells flats and houses in Roehampton, a district of the London Borough of Wandsworth that combines large post-war estates (including the Alton Estate, now under council-led regeneration) with Victorian and Edwardian houses near Roehampton Village and Putney Heath.</p>
+<h3>Business objectives</h3>
+<table>
+<tr><th>Objective</th><th>How it is tracked in the system</th></tr>
+<tr><td>Respond to every buyer enquiry quickly, including evenings and weekends</td><td>Time from enquiry to first reply (audit log timestamps)</td></tr>
+<tr><td>Qualify buyers consistently before negotiator time is spent</td><td>Share of leads with budget, type, bedrooms, timeframe and funding captured</td></tr>
+<tr><td>Turn qualified buyers into booked viewings</td><td>Enquiry-to-viewing conversion (workflow states)</td></tr>
+<tr><td>Keep negotiators on high-value work</td><td>Admin time per enquiry (projection, section 17)</td></tr>
+<tr><td>Stay compliant: accurate listing facts, no unauthorised advice, people own offers and AML</td><td>Approval log, escalation log</td></tr>
+</table>
+<h3>Scope</h3>
+<p>Automated end to end: first enquiry (email or website form) to a confirmed, diary-booked accompanied viewing and a post-viewing follow-up. Outside automation by design: offers and negotiation, AML and ID checks, mortgage advice, vendor communication, sales progression and conveyancing.</p>
+</section>
+
+<!-- 3 -->
+<section>
+<h2><span class="n">3</span>Business selection and research</h2>
+<p>Four business types were scored from 1 to 5 on the six criteria in the brief. The Roehampton estate agency was mandatory and also scored highest.</p>
+<table>
+<tr><th>Criterion</th><th>Estate agency (Roehampton)</th><th>Recruitment</th><th>Lettings management</th><th>E-commerce support</th></tr>
+<tr><td>Clear manual processes</td><td>5</td><td>5</td><td>4</td><td>4</td></tr>
+<tr><td>Repetitive communication and admin</td><td>5</td><td>5</td><td>4</td><td>5</td></tr>
+<tr><td>Multiple actors</td><td>5</td><td>4</td><td>5</td><td>3</td></tr>
+<tr><td>Several systems</td><td>5</td><td>4</td><td>4</td><td>4</td></tr>
+<tr><td>Agent opportunities</td><td>5</td><td>4</td><td>4</td><td>4</td></tr>
+<tr><td>Convincing 48-hour prototype</td><td>5</td><td>3</td><td>3</td><td>4</td></tr>
+<tr><th>Total (out of 30)</th><th>30</th><th>25</th><th>24</th><th>24</th></tr>
+</table>
+<p><b>Why not the others.</b> Recruitment's core AI decision (screening people) is a significant automated decision under UK GDPR and needs heavy safeguards. Lettings management has many legal-notice and deposit edge cases. E-commerce support is generic and shows fewer actors and systems.</p>
+<h3>Public facts used (cited)</h3>
+<table>
+<tr><th>Fact</th><th>Source</th><th>Use in the project</th></tr>
+<tr><td>Roehampton average price across all types roughly £670k over a rolling year, with wide variation by type</td><td>Rightmove, House Prices in Roehampton</td><td>Plausible ranges for demo houses and flats</td></tr>
+<tr><td>Roehampton flat average £337,000 in October 2025, from only 4 sales</td><td>Foxtons, Roehampton sold prices</td><td>Supports demo 2-bed flats at £350k-£425k (small sample, indicative only)</td></tr>
+<tr><td>Alton Estate renewal: ballot approved September 2025; first block started July 2026</td><td>Wandsworth Council, Alton Renewal</td><td>"Regeneration area" note on demo listings</td></tr>
+<tr><td>Agents must give material information in listings</td><td>National Trading Standards (NTSELAT) guidance</td><td>Listing facts only from the database; human approval</td></tr>
+<tr><td>Estate agencies are AML-supervised by HMRC</td><td>HMRC guidance</td><td>AML stays with people</td></tr>
+<tr><td>Fast response to online leads strongly affects qualification</td><td>Oldroyd et al., HBR 2011 (via secondary summaries)</td><td>Direction of the business case only; no figure relied on</td></tr>
+</table>
+<p style="font-size:8.6pt;color:var(--muted)">URLs: rightmove.co.uk/house-prices/Roehampton.html; foxtons.co.uk/sold-house-prices/roehampton; wandsworth.gov.uk/alton; nationaltradingstandards.uk/news/full-material-information-guidance-published/; gov.uk HMRC estate agency AML guidance; ico.org.uk automated decision-making guidance. Full list in docs/BUSINESS_SELECTION_REPORT.md and docs/RESEARCH_AND_SKILLS.md.</p>
+</section>
+
+<!-- 4 -->
+<section>
+<h2><span class="n">4</span>Business problems</h2>
+<p>These problems are typical of small agencies and are <b>assumed for the simulation</b>; they were not measured in a real business.</p>
+<table>
+<tr><th>Problem</th><th>Effect</th><th>Automation response</th></tr>
+<tr><td>Slow first response: enquiries answered in batches between viewings</td><td>Buyers go to faster agents</td><td>Immediate reply at any hour</td></tr>
+<tr><td>Repetitive qualification over several emails</td><td>Negotiator time lost; incomplete data</td><td>Asks only the missing questions, merges answers</td></tr>
+<tr><td>Manual matching and copying of listing details</td><td>Errors in price or tenure (material information risk)</td><td>Search and rank from the database; templates filled from database fields</td></tr>
+<tr><td>Diary back-and-forth</td><td>Several messages per booking</td><td>One email with real free slots; one-word reply books</td></tr>
+<tr><td>Inconsistent CRM updates</td><td>Unreliable pipeline</td><td>Every step writes CRM notes, stages and audit entries</td></tr>
+<tr><td>Ad hoc escalation of offers and complaints</td><td>Missed high-value or sensitive messages</td><td>Intent classification and guaranteed escalation to a person</td></tr>
+</table>
+</section>
+
+<!-- 5 -->
+<section>
+<h2><span class="n">5</span>Current manual workflow (AS-IS)</h2>
+<pre class="mermaid">
+flowchart TD
+  A[Buyer emails / fills web form] --> B[Shared inbox]
+  B -->|hours later, between viewings| C[Negotiator reads enquiry]
+  C --> D{Enough detail?}
+  D -- No --> E[Negotiator writes questions by hand]
+  E --> F[Buyer replies, sometimes days later]
+  F --> C
+  D -- Yes --> G[Negotiator searches CRM manually]
+  G --> H[Copies listing details into email]
+  H --> I[Proposes times from memory of the diary]
+  I --> J{Time suits buyer?}
+  J -- No --> I
+  J -- Yes --> K[Negotiator adds diary entry]
+  K --> L[Sends confirmation manually]
+  L --> M[CRM updated later or not at all]
+  M --> N[Viewing]
+  N --> O[Follow-up depends on workload]
+</pre>
+<p><b>Bottlenecks:</b> first response (inbox to negotiator), question loops, manual copying of listing facts, diary back-and-forth, late CRM updates and inconsistent follow-up.</p>
+</section>
+
+<!-- 6 -->
+<section>
+<h2><span class="n">6</span>Proposed automated workflow (TO-BE)</h2>
+<pre class="mermaid">
+flowchart TD
+  A[Buyer email or web form] --> R[AI Receptionist: CRM contact, lead, intent]
+  R --> X{Offer, advice, complaint or asks for a person?}
+  X -- Yes --> H[Escalate to a person]
+  X -- No --> Q[AI Qualification: extract and merge requirements]
+  Q --> M1{All required fields?}
+  M1 -- No, under 2 requests --> C1[Ask only the missing questions] --> R
+  M1 -- No, after 2 requests --> H
+  M1 -- Yes --> MA[AI Matching: search and rank Roehampton stock]
+  MA --> G{Guardrail re-check}
+  G -- Nothing left --> NM[No match: honest email, negotiator alerted]
+  G -- Shortlist --> S1[AI Scheduling: free viewing slots]
+  S1 --> AP[Negotiator approval]
+  AP -- Rejected --> H
+  AP -- Approved --> C2[Send shortlist and options]
+  C2 --> B1[Buyer picks an option: book with conflict check]
+  B1 -- Slot taken --> S2[Offer new slots] --> B1
+  B1 -- Booked --> C3[Confirm buyer, notify negotiator, update CRM]
+  C3 --> F[Post-viewing follow-up]
+  F --> O{Wants to offer?}
+  O -- Yes --> H
+</pre>
+<p>Every arrow is a real code path in <code>src/orchestrator/orchestrator.ts</code> and is covered by an automated test.</p>
+</section>
+
+<section>
+<h3>Actor interaction in the demo scenario</h3>
+<pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant B as Buyer (fictional)
+  participant E as Mock Email
+  participant O as Orchestrator
+  participant RQ as Receptionist + Qualification
+  participant MS as Matching + Scheduling
+  participant N as Negotiator
+  participant C as Communications
+  B->>E: 2 bed in Roehampton, max £400,000
+  E->>O: inbound webhook
+  O->>RQ: identify, open lead, extract
+  RQ-->>O: missing: type, timeframe, funding
+  O->>C: ask missing questions
+  C->>B: questions email
+  B->>E: reply with details
+  E->>O: inbound webhook
+  O->>RQ: merge (qualified)
+  O->>MS: search, rank, find slots
+  MS-->>O: 4 properties, 6 slots
+  O->>N: approval request
+  N->>O: approve
+  O->>C: send shortlist
+  C->>B: shortlist and options
+  B->>E: Option 1
+  E->>O: inbound webhook
+  O->>MS: book (conflict-checked)
+  O->>C: confirm
+  C->>B: viewing confirmed
+  C->>N: new viewing notification
+</pre>
+</section>
+
+<!-- 7 -->
+<section>
+<h2><span class="n">7</span>Actors and responsibilities</h2>
+<table>
+<tr><th>Actor</th><th>Type</th><th>Responsibilities</th><th>Inputs</th><th>Outputs</th><th>Interacts with</th></tr>
+<tr><td>Buyer</td><td>External</td><td>States requirements, chooses a viewing</td><td>Agency emails</td><td>Enquiry, replies, slot choice</td><td>Email, negotiator</td></tr>
+<tr><td>Negotiator</td><td>Employee</td><td>Approves shortlists, conducts viewings, handles offers and escalations, can take over</td><td>Approvals, notifications</td><td>Decisions, notes, emails</td><td>Dashboard, calendar</td></tr>
+<tr><td>Sales manager</td><td>Manager</td><td>Pipeline oversight, complaints, failures, compliance</td><td>Escalations, failure alerts, audit</td><td>Decisions</td><td>Dashboard</td></tr>
+<tr><td>Administrator</td><td>IT</td><td>Configuration, outage monitoring, retries</td><td>Fault status</td><td>Retries, resets</td><td>Admin page, API</td></tr>
+<tr><td>Vendor, mortgage adviser, solicitor</td><td>External</td><td>Access, regulated advice, conveyancing</td><td>Via negotiator</td><td>Outside automation</td><td>Negotiator</td></tr>
+<tr><td>AI Receptionist</td><td>Agent</td><td>Intake, de-duplicated CRM identity, lead, intent</td><td>Inbound email</td><td>Contact, lead, intent</td><td>CRM</td></tr>
+<tr><td>AI Qualification</td><td>Agent</td><td>Extract and merge requirements; find gaps</td><td>Customer text</td><td>Validated requirements</td><td>CRM</td></tr>
+<tr><td>AI Matching</td><td>Agent</td><td>Search and rank with reasons</td><td>Requirements</td><td>Shortlist, alternatives</td><td>Property DB, CRM, documents</td></tr>
+<tr><td>AI Scheduling</td><td>Agent</td><td>Find free slots; book safely</td><td>Shortlist, preferences</td><td>Slots, calendar event</td><td>Calendar, CRM</td></tr>
+<tr><td>AI Communications</td><td>Agent</td><td>Only agent that emails customers; staff notifications</td><td>Workflow events</td><td>Emails, notifications, documents</td><td>Email, notifications, documents</td></tr>
+<tr><td>Orchestrator</td><td>System</td><td>State machine, guardrails, approvals, escalation, retries</td><td>Events</td><td>State changes</td><td>All agents, audit log</td></tr>
+</table>
+</section>
+
+<!-- 8 -->
+<section>
+<h2><span class="n">8</span>Software systems and integrations</h2>
+<p>An agency of this kind typically uses an estate-agency CRM (which also holds listings and feeds the portals), a shared mailbox, a diary, document storage and staff messaging. Each is represented by a mock behind a port interface, so a real adapter can replace it without changing agents or orchestration.</p>
+<table>
+<tr><th>Port</th><th>Mock (this project)</th><th>Real replacement candidates</th></tr>
+<tr><td><code>CrmPort</code></td><td>Contacts, leads, stages, notes; duplicate detection</td><td>Reapit Foundations API; Alto (Zoopla) partner APIs</td></tr>
+<tr><td><code>PropertyPort</code></td><td>16 DEMO Roehampton listings; search and filters</td><td>The same CRM's property endpoints (never portal scraping)</td></tr>
+<tr><td><code>CalendarPort</code></td><td>Negotiator diaries; transactional booking with conflict detection</td><td>Microsoft Graph or Google Calendar; CRM diary</td></tr>
+<tr><td><code>EmailPort</code></td><td>Inbound webhook with Message-ID de-duplication; outbound log</td><td>Microsoft Graph or Gmail shared mailbox; SendGrid or Postmark</td></tr>
+<tr><td><code>NotificationPort</code></td><td>Staff notifications</td><td>Slack or Teams webhooks; Twilio SMS</td></tr>
+<tr><td><code>DocumentPort</code></td><td>Requirement summaries, shortlists, confirmations</td><td>SharePoint, Google Drive, CRM documents</td></tr>
+<tr><td>LLM</td><td>Optional Claude API (official SDK)</td><td>Claude API (used when a key is configured)</td></tr>
+</table>
+<div class="note">The mock systems are not real integrations. Reapit and Alto need partner registration, which was not available, so their APIs only informed the shape of the port interfaces.</div>
+</section>
+
+<!-- 9 -->
+<section>
+<h2><span class="n">9</span>Mock system architecture</h2>
+<pre class="mermaid">
+flowchart LR
+  EM[Buyer email or web form] --> API[Express REST API]
+  UI[Staff dashboard] --> API
+  API --> ORC[Orchestrator state machine]
+  ORC --> RUN[Agent runner]
+  RUN --> AG[5 agents]
+  RUN -.->|optional| LLM[Claude API]
+  AG --> GW[Tool gateway: permissions, validation, retry, audit]
+  GW --> CRM[CrmPort]
+  GW --> PROP[PropertyPort]
+  GW --> CAL[CalendarPort]
+  GW --> MAIL[EmailPort]
+  GW --> NOTE[NotificationPort]
+  GW --> DOC[DocumentPort]
+  CRM & PROP & CAL & MAIL & NOTE & DOC --> DB[(SQLite)]
+  ORC --> DB
+</pre>
+<p>Each mock supports create, read, update, delete and search where it makes sense, validates input with Zod, returns typed errors (<code>VALIDATION_ERROR</code>, <code>NOT_FOUND</code>, <code>CONFLICT</code>, <code>DUPLICATE</code>, <code>SERVICE_UNAVAILABLE</code>) and persists to SQLite. A fault injector makes the next <i>n</i> calls to any mock fail with 503, which is used to test retries and recovery.</p>
+<h3>Data flow</h3>
+<pre class="mermaid">
+flowchart LR
+  IN[Inbound email] --> V{Valid?}
+  V -- no --> E400[400, audited]
+  V -- yes --> DUP{Seen Message-ID?}
+  DUP -- yes --> SKIP[Ignored]
+  DUP -- no --> REC[Receptionist] --> CRM[(contacts, leads, notes)]
+  REC --> WF[(workflows)]
+  WF --> QUAL[Qualification] --> WF
+  WF --> MATCH[Matching] --> PROPS[(properties)]
+  WF --> SCHED[Scheduling] --> EV[(calendar_events)]
+  SCHED --> APPR[(approvals)]
+  APPR --> COMMS[Communications] --> OUT[(emails, notifications, documents)]
+</pre>
+</section>
+
+<section>
+<h3>Mock property database (DEMO DATA)</h3>
+<figure><img src="../docs/screenshots/10-mock-property-database.png" alt="Mock property database with DEMO listings"><figcaption>Figure 1. The mock property database in the dashboard. Every listing is fictional and labelled DEMO.</figcaption></figure>
+<figure><img src="../docs/screenshots/11-mock-calendar.png" alt="Mock calendar"><figcaption>Figure 2. Mock calendar: seeded diary commitments and the booked demo viewing.</figcaption></figure>
+</section>
+
+<!-- 10 -->
+<section>
+<h2><span class="n">10</span>AI agent architecture</h2>
+<ul>
+  <li><b>Workflow first.</b> Following Anthropic's "Building effective agents", the order of steps is fixed in a deterministic orchestrator, and models are used only where language understanding adds value.</li>
+  <li><b>One responsibility per agent, least-privilege tools.</b> Calling a tool outside an agent's allow-list returns <code>FORBIDDEN_TOOL</code> and is audited.</li>
+  <li><b>Only one agent emails customers,</b> using templates filled from database fields, so prices and addresses are never generated by a model.</li>
+  <li><b>Two execution modes, one tool layer.</b> With an API key, Receptionist, Qualification and Matching run a Claude tool-use loop. Without one, or if the model errors or refuses, a deterministic policy calls the same tools through the same gateway.</li>
+</ul>
+<h3>Workflow state machine</h3>
+<pre class="mermaid small">
+stateDiagram-v2
+  [*] --> NEW
+  NEW --> AWAITING_CUSTOMER_INFO: missing fields
+  NEW --> QUALIFIED: complete
+  NEW --> ESCALATED: high-impact intent
+  AWAITING_CUSTOMER_INFO --> QUALIFIED: reply completes
+  AWAITING_CUSTOMER_INFO --> ESCALATED: missing after 2 requests
+  QUALIFIED --> AWAITING_APPROVAL: shortlist and slots
+  QUALIFIED --> NO_MATCH: nothing passes
+  NO_MATCH --> AWAITING_APPROVAL: criteria change
+  AWAITING_APPROVAL --> SHORTLIST_SENT: approved
+  AWAITING_APPROVAL --> ESCALATED: rejected
+  SHORTLIST_SENT --> VIEWING_BOOKED: booked
+  VIEWING_BOOKED --> FOLLOW_UP_SENT: follow-up
+  VIEWING_BOOKED --> FAILED: confirmation failed
+  FAILED --> VIEWING_BOOKED: retry
+  ESCALATED --> SHORTLIST_SENT: human hands back
+</pre>
+<h3>LLM tool-use loop</h3>
+<p>The model receives the agent's system prompt, its permitted tools as JSON Schema generated from Zod, and a <code>submit_result</code> tool whose schema is the agent's output schema. Tool errors return as <code>is_error</code> results so the model can correct itself; invalid final results are rejected and retried. The loop is capped at 8 turns; a refusal, an exception or the cap triggers the deterministic fallback. Default model <code>claude-opus-5-5</code>, effort <code>low</code>.</p>
+</section>
+
+<!-- 11 -->
+<section>
+<h2><span class="n">11</span>Agent responsibilities and tool calling</h2>
+<table>
+<tr><th>Agent</th><th>Purpose</th><th>Permitted tools</th><th>Key decision logic</th><th>Escalates when</th></tr>
+<tr><td>Receptionist</td><td>Intake, identity, lead, intent</td><td>crm_find_contact, crm_create_contact, crm_update_contact, crm_create_lead, crm_add_note</td><td>Look up before create; intent in context</td><td>Offer, mortgage advice, complaint, asks for a person, unclear (confidence under 0.6)</td></tr>
+<tr><td>Qualification</td><td>Free text to validated requirements</td><td>crm_update_lead, crm_add_note, document_create</td><td>Stated facts only; budget never taken from mortgage or deposit amounts; implausible values re-asked</td><td>Required data missing after 2 requests</td></tr>
+<tr><td>Matching</td><td>Explainable ranked shortlist</td><td>property_search, property_get, crm_update_lead, crm_add_note, document_create</td><td>Available, SW15, beds, type, price at most 105% of budget; score 70 +10 in budget -15 over +5 exact beds +10 area +4 per feature</td><td>-</td></tr>
+<tr><td>Scheduling (deterministic)</td><td>Real free slots; safe booking</td><td>calendar_find_slots, calendar_book_viewing, calendar_get_negotiator, crm_update_lead, crm_add_note, notify_staff</td><td>Property windows, buyer preferences and negotiator free time, next 14 days, 30 minutes</td><td>No alternative slots after a conflict</td></tr>
+<tr><td>Communications (deterministic)</td><td>All customer email, staff notifications</td><td>email_send (exclusive), notify_staff, document_create, crm_add_note, crm_update_lead, property_get, calendar_get_negotiator</td><td>Approved templates; simulation and no-advice footer</td><td>-</td></tr>
+</table>
+<h3>Every tool call goes through the gateway</h3>
+<ol>
+  <li><b>Permission:</b> the agent must be on the tool's allow-list, otherwise <code>FORBIDDEN_TOOL</code>.</li>
+  <li><b>Validation:</b> the input is parsed with the tool's Zod schema, otherwise <code>VALIDATION_ERROR</code>.</li>
+  <li><b>Retry:</b> <code>SERVICE_UNAVAILABLE</code> is retried up to 3 attempts with exponential backoff.</li>
+  <li><b>Audit:</b> each call, retry, denial and failure is written to <code>audit_log</code> with input, output and duration.</li>
+</ol>
+<h3>Never automated</h3>
+<p>Offers and negotiation; mortgage or affordability advice; sending prices and listings without human approval; AML and ID checks; complaints.</p>
+<figure><img src="../docs/screenshots/12-agent-permissions-and-audit.png" alt="Agent permissions and audit"><figcaption>Figure 3. Agent permissions and the audit log of tool calls in the dashboard.</figcaption></figure>
+</section>
+
+<!-- 12 -->
+<section>
+<h2><span class="n">12</span>Technical stack</h2>
+<table>
+<tr><th>Layer</th><th>Choice (version)</th><th>License</th><th>Why</th></tr>
+<tr><td>Runtime and language</td><td>Node.js 24.19, TypeScript 7.0 via tsx</td><td>MIT / Apache-2.0</td><td>Preferred stack; no build step</td></tr>
+<tr><td>HTTP</td><td>Express 5.3</td><td>MIT</td><td>Async errors reach the error handler</td></tr>
+<tr><td>Database</td><td>SQLite via built-in <code>node:sqlite</code></td><td>Public domain</td><td>Persistent, zero infrastructure, no native build</td></tr>
+<tr><td>Validation and schemas</td><td>Zod 4.6</td><td>MIT</td><td>One schema source for validation and LLM tool definitions</td></tr>
+<tr><td>LLM</td><td>@anthropic-ai/sdk 1.17, Claude Opus 5.5</td><td>Apache-2.0</td><td>Official SDK; tool use</td></tr>
+<tr><td>Tests</td><td>Vitest 5.1, Supertest 7.3</td><td>MIT</td><td>Fast TypeScript tests, HTTP tests without a port</td></tr>
+<tr><td>Dashboard</td><td>Vanilla HTML, CSS, JavaScript</td><td>-</td><td>No build step; simple to review</td></tr>
+<tr><td>Report diagrams</td><td>Mermaid 12.4 (dev only)</td><td>MIT</td><td>Diagrams rendered locally</td></tr>
+</table>
+<p><code>npm audit --omit=dev</code> reports 0 vulnerabilities after upgrading zod from 4.1.12, which had a high-severity advisory.</p>
+</section>
+
+<!-- 13 -->
+<section>
+<h2><span class="n">13</span>Database and API design</h2>
+<h3>Tables (SQLite)</h3>
+<table>
+<tr><th>Table</th><th>Purpose</th><th>Notable constraints</th></tr>
+<tr><td>contacts</td><td>CRM people</td><td>email UNIQUE (lower-cased)</td></tr>
+<tr><td>leads</td><td>Buying requirements and pipeline stage</td><td>stage enum; requirements JSON</td></tr>
+<tr><td>crm_notes</td><td>Timeline notes by agent or person</td><td>-</td></tr>
+<tr><td>properties</td><td>DEMO listings with viewing windows and features</td><td>status: available, under_offer, sold_stc</td></tr>
+<tr><td>negotiators</td><td>Fictional staff</td><td>-</td></tr>
+<tr><td>calendar_events</td><td>Diary</td><td>Overlap checked inside a BEGIN IMMEDIATE transaction</td></tr>
+<tr><td>emails</td><td>Inbound and outbound messages</td><td>message_id UNIQUE (de-duplication)</td></tr>
+<tr><td>notifications, documents</td><td>Staff alerts; generated documents</td><td>-</td></tr>
+<tr><td>workflows</td><td>Journey state, requirements, shortlist, slots, pending step</td><td>human_control flag</td></tr>
+<tr><td>approvals</td><td>Human decisions on shortlists</td><td>Decided only once</td></tr>
+<tr><td>audit_log</td><td>Every agent and human action</td><td>Append-only</td></tr>
+</table>
+<h3>REST API (selection)</h3>
+<table>
+<tr><th>Endpoint</th><th>Description</th></tr>
+<tr><td><code>POST /mock/email/inbound</code></td><td>Inbound webhook that drives the workflow (202 processed, 200 duplicate, 400 invalid, 503 outage)</td></tr>
+<tr><td><code>GET /api/workflows</code>, <code>GET /api/workflows/:id</code></td><td>Journeys with contact, lead, emails, events, documents, approvals and audit trail</td></tr>
+<tr><td><code>POST /api/approvals/:id/decision</code></td><td>Approve or reject a shortlist</td></tr>
+<tr><td><code>POST /api/workflows/:id/select-slot</code></td><td>Booking link for the buyer</td></tr>
+<tr><td><code>POST /api/workflows/:id/takeover</code>, <code>/release</code>, <code>/retry</code>, <code>/follow-up</code></td><td>Human control, recovery and follow-up</td></tr>
+<tr><td><code>/mock/crm/*</code>, <code>/mock/properties/*</code>, <code>/mock/calendar/*</code>, <code>/mock/documents/*</code></td><td>CRUD and search on each mock system</td></tr>
+<tr><td><code>POST /api/admin/faults</code>, <code>POST /api/admin/reset</code></td><td>Fault injection and demo reset</td></tr>
+</table>
+<p>Errors share one JSON shape: <code>{ "error": { "code", "message", "details" } }</code>. Full reference: <code>docs/API_DOCUMENTATION.md</code>.</p>
+</section>
+
+<!-- 14 -->
+<section>
+<h2><span class="n">14</span>Implementation details</h2>
+<table>
+<tr><th>Concern</th><th>Implementation</th></tr>
+<tr><td>Transient failures</td><td>Gateway retries <code>SERVICE_UNAVAILABLE</code> up to 3 attempts (200 ms, 400 ms backoff)</td></tr>
+<tr><td>Persistent failures</td><td>Workflow goes to <code>FAILED</code> with <code>pending_step</code> and its payload; retry re-runs exactly that step; manager notified</td></tr>
+<tr><td>No double booking on retry</td><td>Booking and confirmation are separate recoverable steps</td></tr>
+<tr><td>Intake failure</td><td>Message-ID released and 503 returned so the provider's redelivery is processed</td></tr>
+<tr><td>Duplicates</td><td>Unique Message-ID; CRM look-up before create; per-sender and per-workflow locks</td></tr>
+<tr><td>Calendar conflicts</td><td>Check and insert in one transaction; on <code>CONFLICT</code> new slots are emailed</td></tr>
+<tr><td>Hallucination control</td><td>Zod validation of tool inputs and outputs; orchestrator re-checks required fields and every shortlisted property; templates use database facts</td></tr>
+<tr><td>Human in the loop</td><td>Approval before shortlist; takeover and hand-back; escalation of high-impact intents</td></tr>
+<tr><td>Time</td><td>Injectable clock; Europe/London wall-clock times; tests pinned to Monday 7 December 2026 09:00</td></tr>
+</table>
+<h3>Operations dashboard</h3>
+<p>Staff see each journey as a line of stops (enquiry, qualify, match, approve, book, follow up), with the stops that need a person shown in amber. Views: journeys, approvals, customer simulator, mock systems, agent activity and faults.</p>
+<figure><img src="../docs/screenshots/01-journey-timeline.png" alt="Journey timeline"><figcaption>Figure 4. Demo journey for the fictional buyer: the route line and the timeline of agent and human actions.</figcaption></figure>
+</section>
+
+<section>
+<h3>Demo scenario: 2-bed, maximum £400,000</h3>
+<table>
+<tr><th>Step</th><th>What the system did (recorded run, offline mode)</th></tr>
+<tr><td>Enquiry</td><td>CRM contact and lead created for the fictional buyer; state <code>AWAITING_CUSTOMER_INFO</code></td></tr>
+<tr><td>Missing information</td><td>Email asked only for property type, timeframe and funding position</td></tr>
+<tr><td>Reply and matching</td><td>Qualified; 4 DEMO matches: RH-001 £375,000, RH-002 £395,000, RH-003 £350,000, RH-004 £410,000 (labelled 2.5% above budget)</td></tr>
+<tr><td>Approval</td><td>Negotiator approved in the dashboard; shortlist and 6 viewing options emailed</td></tr>
+<tr><td>Booking</td><td>"Option 1" booked RH-001, Saturday 5 December 09:30, with a fictional negotiator; CRM stage <code>viewing_booked</code></td></tr>
+<tr><td>Confirmation</td><td>Negotiator notified; confirmation emailed to the buyer and stored as a document</td></tr>
+</table>
+<figure><img src="../docs/screenshots/02-journey-shortlist-and-slots.png" alt="Shortlist and slots"><figcaption>Figure 5. Shortlist with match reasons and the viewing options offered.</figcaption></figure>
+</section>
+
+<section>
+<figure><img src="../docs/screenshots/05-approval-queue.png" alt="Approval queue"><figcaption>Figure 6. Approval queue: the negotiator sees the draft email, shortlist and slots before anything is sent.</figcaption></figure>
+<figure><img src="../docs/screenshots/03-journey-emails.png" alt="Emails"><figcaption>Figure 7. The emails exchanged in the demo journey, each marked as a simulation.</figcaption></figure>
+</section>
+
+<section>
+<figure><img src="../docs/screenshots/04-journey-crm-calendar-docs.png" alt="CRM, calendar, documents"><figcaption>Figure 8. CRM record, calendar event and stored documents for the demo journey.</figcaption></figure>
+<figure><img src="../docs/screenshots/09-customer-simulator.png" alt="Customer simulator"><figcaption>Figure 9. Customer simulator used to send test enquiries and replies.</figcaption></figure>
+</section>
+
+<!-- 15 -->
+<section>
+<h2><span class="n">15</span>Testing methodology</h2>
+<table>
+<tr><th>Layer</th><th>File (tests)</th><th>Covers</th></tr>
+<tr><td>Unit: language understanding</td><td>tests/nlu.test.ts (18)</td><td>Budget, bedrooms, type, area, timeframe, funding and preference extraction; intent; slot choice</td></tr>
+<tr><td>Mock systems</td><td>tests/mocks.test.ts (11)</td><td>CRUD, search, validation, duplicates, conflicts, fault injection</td></tr>
+<tr><td>Agents and gateway</td><td>tests/agents.test.ts (14)</td><td>Permissions, validation, retry, slots, ranking, LLM loop with a scripted double</td></tr>
+<tr><td>End to end</td><td>tests/workflow.e2e.test.ts (21)</td><td>All required scenarios through the orchestrator and the REST API</td></tr>
+</table>
+<ul>
+  <li>Each test uses a fresh in-memory database and a fixed clock, so calendar results are reproducible.</li>
+  <li>Tests run in offline deterministic mode; the LLM loop is driven by a test double that returns pre-programmed tool calls.</li>
+  <li><b>Mutation check:</b> three bugs were injected one at a time (raised escalation threshold, disabled overlap check, disabled permission check). The suite caught each one (1, 4 and 2 failing tests). The sources were then restored and re-verified.</li>
+  <li>Manual verification: the demo and four extra scenarios were run against the live server and captured as screenshots.</li>
+</ul>
+</section>
+
+<!-- 16 -->
+<section>
+<h2><span class="n">16</span>Testing results</h2>
+<p>Actual run on 4 December 2026: <b>64 tests, 64 passed, 0 failed</b> (Vitest 5.1.2, Node 24.19.0, Windows 11). Raw output in <code>reports/test-run-output.txt</code>.</p>
+<table>
+<tr><th>#</th><th>Required scenario</th><th>Actual result</th><th>Status</th></tr>
+<tr><td>1</td><td>Successful journey (2 bed, £400k)</td><td>Shortlist RH-001 to RH-004; 1 email before approval; 1 calendar event; stage viewing_booked; follow-up sent</td><td class="pass">PASS</td></tr>
+<tr><td>2</td><td>Missing information</td><td>Two question emails, then escalated with acknowledgement</td><td class="pass">PASS</td></tr>
+<tr><td>3</td><td>Invalid input (bad email; budget "£40")</td><td>400 with nothing created; implausible budget re-asked</td><td class="pass">PASS</td></tr>
+<tr><td>4</td><td>No matching property (4 bed house, £600k)</td><td>NO_MATCH, staff alerted, lead set to nurture; re-matched after criteria change</td><td class="pass">PASS</td></tr>
+<tr><td>5</td><td>Calendar conflict; invalid option</td><td>No double booking; new slots emailed; invalid option re-sent</td><td class="pass">PASS</td></tr>
+<tr><td>6</td><td>API failure (transient, persistent)</td><td>Retried and booked; persistent outage leaves FAILED at confirm with the booking kept</td><td class="pass">PASS</td></tr>
+<tr><td>7</td><td>Duplicates (Message-ID, case, concurrency)</td><td>1 contact, 1 workflow in every case</td><td class="pass">PASS</td></tr>
+<tr><td>8</td><td>Agent errors (bad tool input, bad result, forbidden tool, LLM failure)</td><td>Corrected via is_error; denied with no email sent; deterministic fallback</td><td class="pass">PASS</td></tr>
+<tr><td>9</td><td>Human escalation and takeover</td><td>Offer, advice and complaint escalated; no AI action while a person is in control; rejection never sends</td><td class="pass">PASS</td></tr>
+<tr><td>10</td><td>Workflow recovery</td><td>Retry confirms without double booking; matching and intake recover</td><td class="pass">PASS</td></tr>
+<tr><td>11</td><td>HTTP API end to end</td><td>202, 400, 404, 409 codes and booking link</td><td class="pass">PASS</td></tr>
+</table>
+<div class="info">Not tested: the live Claude API (no key), load and performance, browser automation of the dashboard, security beyond input validation, and clock-change days.</div>
+</section>
+
+<section>
+<div class="two">
+  <figure><img src="../docs/screenshots/06-escalated-offer.png" alt="Escalated offer"><figcaption>Figure 10. An offer is escalated to a person; automation stops.</figcaption></figure>
+  <figure><img src="../docs/screenshots/07-no-match.png" alt="No match"><figcaption>Figure 11. No match: honest reply and alternatives for the negotiator only.</figcaption></figure>
+  <figure><img src="../docs/screenshots/08-failed-step-before-retry.png" alt="Failed step"><figcaption>Figure 12. Email outage during confirmation: the journey is FAILED with the pending step kept.</figcaption></figure>
+  <figure><img src="../docs/screenshots/08b-recovered-after-retry.png" alt="Recovered"><figcaption>Figure 13. After Retry the confirmation is sent and the single booking is kept.</figcaption></figure>
+</div>
+<figure><img src="../docs/screenshots/13-fault-injection.png" alt="Fault injection"><figcaption>Figure 14. Fault injection page used to simulate outages of each mock system.</figcaption></figure>
+</section>
+
+<!-- 17 -->
+<section>
+<h2><span class="n">17</span>Business benefits</h2>
+<div class="note"><b>All figures in this section are projections</b> based on stated assumptions. Nothing here was measured in a real agency.</div>
+<table>
+<tr><th>Area</th><th>Assumption</th><th>Projected effect</th></tr>
+<tr><td>First response time</td><td>Enquiries currently answered between appointments</td><td>Seconds, around the clock. In the recorded offline demo the question email was logged in the same second as the enquiry; LLM latency was not measured</td></tr>
+<tr><td>Qualification admin</td><td>Assume 5-10 minutes per enquiry on questions and copying</td><td>Mostly removed; about 1 minute to review a shortlist (projection)</td></tr>
+<tr><td>Diary coordination</td><td>Assume 2-4 messages per booking</td><td>One message with options and a one-word reply</td></tr>
+<tr><td>Data quality</td><td>CRM updated by hand</td><td>Every step writes the CRM and the audit log</td></tr>
+<tr><td>Compliance</td><td>Ad hoc</td><td>Offers, advice and complaints always escalated; listing facts only from the database; every shortlist approved</td></tr>
+</table>
+<p><b>Illustrative projection only:</b> at an assumed 40 enquiries a week and 5-10 minutes saved per enquiry, a branch would save about 3.3-6.7 negotiator hours a week. Both inputs are assumptions to be replaced with the agency's own data.</p>
+</section>
+
+<!-- 18 -->
+<section class="flow">
+<h2><span class="n">18</span>Limitations and risks</h2>
+<table>
+<tr><th>Area</th><th>Limitation or risk</th><th>Mitigation</th></tr>
+<tr><td>LLM</td><td>Not run against the live Claude API; quality, latency and cost unknown</td><td>Run with a key and build an evaluation set</td></tr>
+<tr><td>Language understanding</td><td>Offline mode is rule-based</td><td>Unusual phrasing leads to a clarifying question, not a wrong action</td></tr>
+<tr><td>Integrations</td><td>All systems are mocks</td><td>Port interfaces with named real candidates</td></tr>
+<tr><td>Security</td><td>No authentication, rate limiting or webhook signing</td><td>Staff SSO, signed webhooks and roles before any deployment</td></tr>
+<tr><td>Privacy</td><td>Personal data in plain SQLite; no retention policy</td><td>DPIA, retention rules, encryption at rest, privacy notice</td></tr>
+<tr><td>Scale</td><td>Single process and in-memory locks</td><td>Database locks or a queue for multiple instances</td></tr>
+<tr><td>Scheduling</td><td>No vendor confirmation, fixed 30-minute viewings, no travel time or reminders</td><td>Future work</td></tr>
+<tr><td>Process</td><td>Follow-up triggered manually; reschedules go to staff</td><td>Scheduler job; reschedule flow</td></tr>
+</table>
+</section>
+
+<!-- 19 -->
+<section class="flow">
+<h2><span class="n">19</span>Future improvements</h2>
+<ul>
+  <li>Run the agents on the live Claude API and build an evaluation set of real (consented, anonymised) enquiries to measure extraction and intent accuracy.</li>
+  <li>Replace the mocks with Reapit or Alto, Microsoft Graph mail and calendar, and Slack or Teams through the existing ports.</li>
+  <li>Expose the ports as an MCP server so other assistants can use the same permission-checked tools.</li>
+  <li>Add authentication, role-based permissions, signed webhooks, retention rules and encryption at rest.</li>
+  <li>Add a scheduler for follow-ups and reminders, SMS, rescheduling and cancellation, and vendor confirmation of viewing times.</li>
+  <li>Relax the approval gate per negotiator or by risk score once accuracy is proven.</li>
+  <li>Move to Postgres and a job queue for multi-branch use.</li>
+</ul>
+</section>
+
+<!-- 20 -->
+<section class="flow">
+<h2><span class="n">20</span>Conclusion</h2>
+<p>The prototype shows that the routine part of a Roehampton buyer's journey (intake, qualification, matching, scheduling and confirmation) can be automated by a small set of purpose-specific agents, while negotiators keep control of what matters: what is sent to buyers, offers, advice and complaints. The design favours predictability over autonomy: a deterministic workflow, permission-checked and validated tools, a complete audit trail and recovery from failures.</p>
+<p>All 64 automated tests pass, covering the ten required scenario types, and the mandatory demo runs end to end in the application. The main open item is live evaluation of the Claude-driven agents, which needs an API key. After that, the path to production is replacing mocks with real adapters and adding security and privacy controls.</p>
+</section>
+
+<script src="../node_modules/mermaid/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({ startOnLoad: false, theme: "base", securityLevel: "strict",
+    themeVariables: { fontFamily: "Schibsted Grotesk, Segoe UI, sans-serif", fontSize: "15px", primaryColor: "#eef3ef", primaryBorderColor: "#1f4d3a", primaryTextColor: "#1d2420", lineColor: "#34557a", secondaryColor: "#fbf5e8", tertiaryColor: "#f6f8f6" },
+    htmlLabels: false, flowchart: { useMaxWidth: true, htmlLabels: false }, sequence: { useMaxWidth: true } });
+  (async () => {
+    const blocks = [...document.querySelectorAll("pre.mermaid")];
+    for (let i = 0; i < blocks.length; i++) {
+      const { svg } = await mermaid.render("diagram" + i, blocks[i].textContent.trim());
+      const div = document.createElement("div");
+      div.className = blocks[i].className;
+      div.innerHTML = svg;
+      blocks[i].replaceWith(div);
+    }
+    document.body.dataset.ready = "1";
+  })();
+</script>
+</body>
+</html>

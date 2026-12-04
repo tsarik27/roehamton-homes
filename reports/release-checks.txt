@@ -1,0 +1,43 @@
+Release checks - v2.1.0 - 2026-12-04T14:27:39Z
+node v24.19.0, npm 11.17.0, MINGW64_NT-10.0-26200
+
+== npm run typecheck ==
+
+> roehampton-ai-automation@2.1.0 typecheck
+> tsc -p tsconfig.json
+
+exit=0
+
+== npm audit --omit=dev ==
+found 0 vulnerabilities
+
+== npm run build ==
+
+> roehampton-ai-automation@2.1.0 build
+> tsc -p tsconfig.build.json
+
+exit=0
+
+== npm run eval (offline) ==
+Mode: OFFLINE DETERMINISTIC - OFFLINE DETERMINISTIC MODE: live AI is unavailable because ANTHROPIC_API_KEY is not set. Rule-based agents and templates are used instead.
+PASS  first-enquiry-basic
+PASS  full-qualification-reply
+PASS  budget-k-notation
+PASS  mortgage-amount-not-budget
+PASS  deposit-volunteered-not-budget
+PASS  correction-budget-up
+PASS  correction-instead-of
+PASS  implausible-budget
+PASS  out-of-area
+PASS  offer
+PASS  mortgage-advice
+PASS  human-request
+PASS  complaint
+PASS  opt-out
+PASS  slot-choice
+PASS  stretch-consent
+PASS  studio
+FAIL  words-number-budget
+        maxBudget: expected 390000, got null
+PASS  salary-not-budget
+18/19 cases passed; field accuracy 97.8% (mode offline-deterministic)

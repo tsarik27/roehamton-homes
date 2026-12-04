@@ -1,0 +1,24 @@
+{
+  "description": "Realistic buyer messages for evaluating the Receptionist (intent) and Qualification (extraction) agents. All people are fictional. 'state' is the journey state when the message arrives; 'current' is what was already known.",
+  "cases": [
+    { "id": "first-enquiry-basic", "message": "Hello, I'm looking to buy a two-bedroom property in Roehampton. My maximum budget is £400,000.", "expect": { "intent": "buyer_enquiry", "requirements": { "maxBudget": 400000, "minBedrooms": 2 } } },
+    { "id": "full-qualification-reply", "state": "AWAITING_CUSTOMER_INFO", "current": { "maxBudget": 400000, "minBedrooms": 2 }, "message": "Either a flat or a house is fine, ideally near Roehampton Village. We'd like to buy within 3 months and we have a mortgage agreement in principle. Weekday evenings or Saturday mornings are best.", "expect": { "intent": "info_reply", "requirements": { "maxBudget": 400000, "propertyType": "either", "timeframe": "within 3 months", "mortgageStatus": "mortgage_in_principle", "preferredAreas": ["Roehampton Village"], "viewingPreferences": ["weekday_evening", "saturday"] } } },
+    { "id": "budget-k-notation", "message": "Need a 3 bed house in Roehampton, up to 650k, cash buyer, asap", "expect": { "intent": "buyer_enquiry", "requirements": { "maxBudget": 650000, "minBedrooms": 3, "propertyType": "house", "mortgageStatus": "cash_buyer", "timeframe": "asap" } } },
+    { "id": "mortgage-amount-not-budget", "message": "We have a mortgage agreement in principle for £300,000 and a total budget of £380,000 for a 2 bed flat.", "expect": { "requirements": { "maxBudget": 380000, "mortgageStatus": "mortgage_in_principle", "propertyType": "flat" } } },
+    { "id": "deposit-volunteered-not-budget", "message": "Looking for a 2 bed flat, budget up to £350,000. We have a 10% deposit saved and need a mortgage.", "expect": { "requirements": { "maxBudget": 350000, "mortgageStatus": "needs_mortgage", "depositInfo": "10% deposit (volunteered by buyer)" } } },
+    { "id": "correction-budget-up", "state": "AWAITING_CUSTOMER_INFO", "current": { "maxBudget": 400000, "minBedrooms": 2 }, "message": "Actually, my budget is now £450,000 and I'd like 3 bedrooms.", "expect": { "requirements": { "maxBudget": 450000, "minBedrooms": 3 } } },
+    { "id": "correction-instead-of", "state": "AWAITING_CUSTOMER_INFO", "current": { "maxBudget": 400000 }, "message": "Sorry, I meant £420,000 instead of £400,000.", "expect": { "requirements": { "maxBudget": 420000 } } },
+    { "id": "implausible-budget", "message": "2 bed flat, budget £40, cash buyer, within 2 months", "expect": { "requirements": { "maxBudget": null, "minBedrooms": 2 } } },
+    { "id": "out-of-area", "message": "Looking for a 2 bed flat in Wimbledon or Roehampton, max £400k", "expect": { "requirements": { "maxBudget": 400000 }, "outOfArea": ["wimbledon"] } },
+    { "id": "offer", "state": "SHORTLIST_SENT", "message": "We loved it - I'd like to make an offer of £365,000.", "expect": { "intent": "offer_or_negotiation" } },
+    { "id": "mortgage-advice", "state": "SHORTLIST_SENT", "message": "Which mortgage would you recommend for us?", "expect": { "intent": "mortgage_advice" } },
+    { "id": "human-request", "message": "Could someone call me please? I'd rather speak to a real person.", "expect": { "intent": "human_requested" } },
+    { "id": "complaint", "message": "I'm unhappy with how my last viewing was handled and want to complain.", "expect": { "intent": "complaint" } },
+    { "id": "opt-out", "state": "AWAITING_CUSTOMER_INFO", "message": "Please stop emailing me, I'm no longer looking.", "expect": { "intent": "unsubscribe" } },
+    { "id": "slot-choice", "state": "SHORTLIST_SENT", "message": "The second one works for us, thanks", "expect": { "intent": "slot_selection" } },
+    { "id": "stretch-consent", "state": "SHORTLIST_SENT", "message": "Yes please, show me the stretch options - happy to go slightly over budget.", "expect": { "intent": "stretch_consent", "requirements": { "stretchConsent": true } } },
+    { "id": "studio", "message": "Looking for a studio flat in Roehampton up to £250,000, need a mortgage, within 6 months", "expect": { "requirements": { "minBedrooms": 0, "propertyType": "flat", "maxBudget": 250000, "mortgageStatus": "needs_mortgage" } } },
+    { "id": "words-number-budget", "message": "Two bed place in Roehampton, about three hundred and ninety grand, buying in the next two months", "expect": { "requirements": { "maxBudget": 390000, "minBedrooms": 2 } } },
+    { "id": "salary-not-budget", "message": "I earn £60,000 a year and want a 1 bed flat in Roehampton for up to £300,000", "expect": { "requirements": { "maxBudget": 300000, "minBedrooms": 1, "propertyType": "flat" } } }
+  ]
+}
